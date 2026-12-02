@@ -1,0 +1,15 @@
+* q11: avg power (vdd only) at 1 GHz and at f_max (674 / 714 ps), random inputs (seed 1111)
+* 2 warm-up + 40 measured cycles; ideal clock source power printed apart
+* pdp = p(f_max) x q9 delay (188.794 / 218.111 ps)
+* runs power_sch.cir, power_pex.cir
+* (each also runs alone) and writes power_results.txt
+* run: ngspice -b power.cir
+.control
+echo "Q11 power, VDD supply only; clock source listed separately" > power_results.txt
+source power_sch.cir
+remcirc
+source power_pex.cir
+remcirc
+shell cat power_results.txt
+.endc
+.end

@@ -1,0 +1,5 @@
+Q11 power, VDD supply only; clock source listed separately
+T 1000p schematic: P_avg 0.00138961 W | clock C V^2 f 0.000367642 W | P x Q9 t_pd 2.62351E-13 J
+T 674p schematic: P_avg 0.00207298 W | clock C V^2 f 0.000543585 W | P x Q9 t_pd 3.91367E-13 J
+T 1000p post-layout: P_avg 0.00161936 W | clock C V^2 f 0.000435892 W | P x Q9 t_pd 3.53201E-13 J
+T 714p post-layout: P_avg 0.00227981 W | clock C V^2 f 0.000611903 W | P x Q9 t_pd 4.97252E-13 J

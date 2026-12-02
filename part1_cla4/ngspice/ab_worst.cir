@@ -1,0 +1,51 @@
+* worst a/b-launched delay, schematic and post-layout
+* t1 = worst transition found on the schematic, t2 = on the extraction (search over 537 a/b transitions);
+* both run on both netlists. delay = earliest switching flop Q -> s3 = largest of the .meas values
+* runs ab_worst_t1_sch.cir, ab_worst_t2_sch.cir, ab_worst_t1_pex.cir, ab_worst_t2_pex.cir
+* (each also runs alone) and writes ab_worst_results.txt
+* run: ngspice -b ab_worst.cir
+.control
+source ab_worst_t1_sch.cir
+remcirc
+source ab_worst_t2_sch.cir
+remcirc
+source ab_worst_t1_pex.cir
+remcirc
+source ab_worst_t2_pex.cir
+remcirc
+echo "Part I worst a/b t_pd (raw .meas, s): flop Q 50 % -> s3 50 %, last crossings" > ab_worst_results.txt
+echo "schematic, A=0101 B=0111 c0=0 -> A=1001 B=1101 c0=1: worst $worst_t1_sch" >> ab_worst_results.txt
+echo "  ab_a2_s3_t1_sch = $ab_a2_s3_t1_sch" >> ab_worst_results.txt
+echo "  ab_a3_s3_t1_sch = $ab_a3_s3_t1_sch" >> ab_worst_results.txt
+echo "  ab_b1_s3_t1_sch = $ab_b1_s3_t1_sch" >> ab_worst_results.txt
+echo "  ab_b3_s3_t1_sch = $ab_b3_s3_t1_sch" >> ab_worst_results.txt
+echo "  ab_c0n_s3_t1_sch = $ab_c0n_s3_t1_sch" >> ab_worst_results.txt
+echo "schematic, A=0111 B=1010 c0=1 -> A=1101 B=0000 c0=1: worst $worst_t2_sch" >> ab_worst_results.txt
+echo "  ab_a1_s3_t2_sch = $ab_a1_s3_t2_sch" >> ab_worst_results.txt
+echo "  ab_a3_s3_t2_sch = $ab_a3_s3_t2_sch" >> ab_worst_results.txt
+echo "  ab_b1_s3_t2_sch = $ab_b1_s3_t2_sch" >> ab_worst_results.txt
+echo "  ab_b3_s3_t2_sch = $ab_b3_s3_t2_sch" >> ab_worst_results.txt
+echo "post-layout, A=0101 B=0111 c0=0 -> A=1001 B=1101 c0=1: worst $worst_t1_pex" >> ab_worst_results.txt
+echo "  ab_a2_s3_t1_pex = $ab_a2_s3_t1_pex" >> ab_worst_results.txt
+echo "  ab_a3_s3_t1_pex = $ab_a3_s3_t1_pex" >> ab_worst_results.txt
+echo "  ab_b1_s3_t1_pex = $ab_b1_s3_t1_pex" >> ab_worst_results.txt
+echo "  ab_b3_s3_t1_pex = $ab_b3_s3_t1_pex" >> ab_worst_results.txt
+echo "  ab_c0n_s3_t1_pex = $ab_c0n_s3_t1_pex" >> ab_worst_results.txt
+echo "post-layout, A=0111 B=1010 c0=1 -> A=1101 B=0000 c0=1: worst $worst_t2_pex" >> ab_worst_results.txt
+echo "  ab_a1_s3_t2_pex = $ab_a1_s3_t2_pex" >> ab_worst_results.txt
+echo "  ab_a3_s3_t2_pex = $ab_a3_s3_t2_pex" >> ab_worst_results.txt
+echo "  ab_b1_s3_t2_pex = $ab_b1_s3_t2_pex" >> ab_worst_results.txt
+echo "  ab_b3_s3_t2_pex = $ab_b3_s3_t2_pex" >> ab_worst_results.txt
+let wsch = $worst_t1_sch
+if $worst_t2_sch > wsch
+  let wsch = $worst_t2_sch
+end
+let wpex = $worst_t1_pex
+if $worst_t2_pex > wpex
+  let wpex = $worst_t2_pex
+end
+echo "worst a/b t_pd schematic   = $&wsch" >> ab_worst_results.txt
+echo "worst a/b t_pd post-layout = $&wpex" >> ab_worst_results.txt
+shell cat ab_worst_results.txt
+.endc
+.end

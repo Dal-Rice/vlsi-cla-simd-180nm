@@ -1,0 +1,53 @@
+* q9: worst c0 delay, schematic and post-layout
+* a=1111 b=0000, c0 toggles (then a=0111); T = 2 ns
+* delay = c0n (c0 flop Q) 50% -> sum / c4 50%
+* runs q9_tpd_sch.cir, q9_tpd_pex.cir
+* (each also runs alone) and writes q9_tpd_results.txt
+* run: ngspice -b q9_tpd.cir
+.control
+source q9_tpd_sch.cir
+remcirc
+source q9_tpd_pex.cir
+remcirc
+echo "Q9 (raw .meas, s): case a = A1111 B0000, b = A0111 B0000; r / f = c0 edge" > q9_tpd_results.txt
+echo "q9a_r_s0_sch = $q9a_r_s0_sch" >> q9_tpd_results.txt
+echo "q9a_r_s1_sch = $q9a_r_s1_sch" >> q9_tpd_results.txt
+echo "q9a_r_s2_sch = $q9a_r_s2_sch" >> q9_tpd_results.txt
+echo "q9a_r_s3_sch = $q9a_r_s3_sch" >> q9_tpd_results.txt
+echo "q9a_r_c4_sch = $q9a_r_c4_sch" >> q9_tpd_results.txt
+echo "q9a_f_s0_sch = $q9a_f_s0_sch" >> q9_tpd_results.txt
+echo "q9a_f_s1_sch = $q9a_f_s1_sch" >> q9_tpd_results.txt
+echo "q9a_f_s2_sch = $q9a_f_s2_sch" >> q9_tpd_results.txt
+echo "q9a_f_s3_sch = $q9a_f_s3_sch" >> q9_tpd_results.txt
+echo "q9a_f_c4_sch = $q9a_f_c4_sch" >> q9_tpd_results.txt
+echo "q9b_r_s0_sch = $q9b_r_s0_sch" >> q9_tpd_results.txt
+echo "q9b_r_s1_sch = $q9b_r_s1_sch" >> q9_tpd_results.txt
+echo "q9b_r_s2_sch = $q9b_r_s2_sch" >> q9_tpd_results.txt
+echo "q9b_r_s3_sch = $q9b_r_s3_sch" >> q9_tpd_results.txt
+echo "q9b_f_s0_sch = $q9b_f_s0_sch" >> q9_tpd_results.txt
+echo "q9b_f_s1_sch = $q9b_f_s1_sch" >> q9_tpd_results.txt
+echo "q9b_f_s2_sch = $q9b_f_s2_sch" >> q9_tpd_results.txt
+echo "q9b_f_s3_sch = $q9b_f_s3_sch" >> q9_tpd_results.txt
+echo "q9a_r_s0_pex = $q9a_r_s0_pex" >> q9_tpd_results.txt
+echo "q9a_r_s1_pex = $q9a_r_s1_pex" >> q9_tpd_results.txt
+echo "q9a_r_s2_pex = $q9a_r_s2_pex" >> q9_tpd_results.txt
+echo "q9a_r_s3_pex = $q9a_r_s3_pex" >> q9_tpd_results.txt
+echo "q9a_r_c4_pex = $q9a_r_c4_pex" >> q9_tpd_results.txt
+echo "q9a_f_s0_pex = $q9a_f_s0_pex" >> q9_tpd_results.txt
+echo "q9a_f_s1_pex = $q9a_f_s1_pex" >> q9_tpd_results.txt
+echo "q9a_f_s2_pex = $q9a_f_s2_pex" >> q9_tpd_results.txt
+echo "q9a_f_s3_pex = $q9a_f_s3_pex" >> q9_tpd_results.txt
+echo "q9a_f_c4_pex = $q9a_f_c4_pex" >> q9_tpd_results.txt
+echo "q9b_r_s0_pex = $q9b_r_s0_pex" >> q9_tpd_results.txt
+echo "q9b_r_s1_pex = $q9b_r_s1_pex" >> q9_tpd_results.txt
+echo "q9b_r_s2_pex = $q9b_r_s2_pex" >> q9_tpd_results.txt
+echo "q9b_r_s3_pex = $q9b_r_s3_pex" >> q9_tpd_results.txt
+echo "q9b_f_s0_pex = $q9b_f_s0_pex" >> q9_tpd_results.txt
+echo "q9b_f_s1_pex = $q9b_f_s1_pex" >> q9_tpd_results.txt
+echo "q9b_f_s2_pex = $q9b_f_s2_pex" >> q9_tpd_results.txt
+echo "q9b_f_s3_pex = $q9b_f_s3_pex" >> q9_tpd_results.txt
+echo "t_pd,max schematic   = $tpd_sch" >> q9_tpd_results.txt
+echo "t_pd,max post-layout = $tpd_pex" >> q9_tpd_results.txt
+shell cat q9_tpd_results.txt
+.endc
+.end

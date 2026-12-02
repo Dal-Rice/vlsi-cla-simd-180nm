@@ -1,0 +1,163 @@
+* q9: worst c0 delay: post-layout
+* a=1111 b=0000, c0 toggles (then a=0111); T = 2 ns
+* delay = c0n (c0 flop Q) 50% -> sum / c4 50%
+* run: ngspice -b q9_tpd_pex.cir   (or all parts: ngspice -b q9_tpd.cir)
+.include cla4_top_pex.spice
+.options temp=27
+Xpex da0 da1 da2 da3 db0 db1 db2 db3 dc0 clk a0 a1 a2 a3 b0 b1 b2 b3 c0n s0 s1 s2 s3 c4 qs0 qs1 qs2 qs3 qc4 vdd 0 cla4_top_pex
+Vdd vdd 0 1.8
+Vck clk 0 PULSE(0 1.8 1n 50p 50p 9.5e-10 2e-09)
+Vda0 da0 0 PWL(0 0 4e-09 0 4.05e-09 1.8)
+Vdb0 db0 0 PWL(0 0)
+Vda1 da1 0 PWL(0 0 4e-09 0 4.05e-09 1.8)
+Vdb1 db1 0 PWL(0 0)
+Vda2 da2 0 PWL(0 0 4e-09 0 4.05e-09 1.8)
+Vdb2 db2 0 PWL(0 0)
+Vda3 da3 0 PWL(0 0 4e-09 0 4.05e-09 1.8 1.4e-08 1.8 1.405e-08 0)
+Vdb3 db3 0 PWL(0 0)
+Vdc0 dc0 0 PWL(0 0 6e-09 0 6.05e-09 1.8 8e-09 1.8 8.05e-09 0 1e-08 0 1.005e-08 1.8 1.2e-08 1.8 1.205e-08 0 
++ 1.6e-08 0 1.605e-08 1.8 1.8e-08 1.8 1.805e-08 0 2e-08 0 2.005e-08 1.8 2.2e-08 1.8 2.205e-08 0)
+.control
+tran 5p 2.7e-08
+let q9a_r_s0_pex = -1
+let q9a_r_s1_pex = -1
+let q9a_r_s2_pex = -1
+let q9a_r_s3_pex = -1
+let q9a_r_c4_pex = -1
+let q9a_f_s0_pex = -1
+let q9a_f_s1_pex = -1
+let q9a_f_s2_pex = -1
+let q9a_f_s3_pex = -1
+let q9a_f_c4_pex = -1
+let q9b_r_s0_pex = -1
+let q9b_r_s1_pex = -1
+let q9b_r_s2_pex = -1
+let q9b_r_s3_pex = -1
+let q9b_f_s0_pex = -1
+let q9b_f_s1_pex = -1
+let q9b_f_s2_pex = -1
+let q9b_f_s3_pex = -1
+meas tran q9a_r_s0_pex TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s0) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_s1_pex TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s1) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_s2_pex TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s2) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_s3_pex TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s3) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_c4_pex TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(c4) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_f_s0_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s0) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_s1_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s1) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_s2_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s2) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_s3_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s3) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_c4_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(c4) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9b_r_s0_pex TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s0) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_r_s1_pex TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s1) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_r_s2_pex TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s2) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_r_s3_pex TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s3) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_f_s0_pex TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s0) VAL=0.9 TD=1.8900e-08 CROSS=1
+meas tran q9b_f_s1_pex TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s1) VAL=0.9 TD=1.8900e-08 CROSS=1
+meas tran q9b_f_s2_pex TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s2) VAL=0.9 TD=1.8900e-08 CROSS=1
+meas tran q9b_f_s3_pex TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s3) VAL=0.9 TD=1.8900e-08 CROSS=1
+compose q9 values $&q9a_r_s0_pex $&q9a_r_s1_pex $&q9a_r_s2_pex $&q9a_r_s3_pex $&q9a_r_c4_pex $&q9a_f_s0_pex $&q9a_f_s1_pex $&q9a_f_s2_pex $&q9a_f_s3_pex $&q9a_f_c4_pex
+let tpd_pex = vecmax(q9)
+if q9a_r_s0_pex < 0
+  set q9a_r_s0_pex = none
+else
+  set q9a_r_s0_pex = "$&q9a_r_s0_pex"
+end
+if q9a_r_s1_pex < 0
+  set q9a_r_s1_pex = none
+else
+  set q9a_r_s1_pex = "$&q9a_r_s1_pex"
+end
+if q9a_r_s2_pex < 0
+  set q9a_r_s2_pex = none
+else
+  set q9a_r_s2_pex = "$&q9a_r_s2_pex"
+end
+if q9a_r_s3_pex < 0
+  set q9a_r_s3_pex = none
+else
+  set q9a_r_s3_pex = "$&q9a_r_s3_pex"
+end
+if q9a_r_c4_pex < 0
+  set q9a_r_c4_pex = none
+else
+  set q9a_r_c4_pex = "$&q9a_r_c4_pex"
+end
+if q9a_f_s0_pex < 0
+  set q9a_f_s0_pex = none
+else
+  set q9a_f_s0_pex = "$&q9a_f_s0_pex"
+end
+if q9a_f_s1_pex < 0
+  set q9a_f_s1_pex = none
+else
+  set q9a_f_s1_pex = "$&q9a_f_s1_pex"
+end
+if q9a_f_s2_pex < 0
+  set q9a_f_s2_pex = none
+else
+  set q9a_f_s2_pex = "$&q9a_f_s2_pex"
+end
+if q9a_f_s3_pex < 0
+  set q9a_f_s3_pex = none
+else
+  set q9a_f_s3_pex = "$&q9a_f_s3_pex"
+end
+if q9a_f_c4_pex < 0
+  set q9a_f_c4_pex = none
+else
+  set q9a_f_c4_pex = "$&q9a_f_c4_pex"
+end
+if q9b_r_s0_pex < 0
+  set q9b_r_s0_pex = none
+else
+  set q9b_r_s0_pex = "$&q9b_r_s0_pex"
+end
+if q9b_r_s1_pex < 0
+  set q9b_r_s1_pex = none
+else
+  set q9b_r_s1_pex = "$&q9b_r_s1_pex"
+end
+if q9b_r_s2_pex < 0
+  set q9b_r_s2_pex = none
+else
+  set q9b_r_s2_pex = "$&q9b_r_s2_pex"
+end
+if q9b_r_s3_pex < 0
+  set q9b_r_s3_pex = none
+else
+  set q9b_r_s3_pex = "$&q9b_r_s3_pex"
+end
+if q9b_f_s0_pex < 0
+  set q9b_f_s0_pex = none
+else
+  set q9b_f_s0_pex = "$&q9b_f_s0_pex"
+end
+if q9b_f_s1_pex < 0
+  set q9b_f_s1_pex = none
+else
+  set q9b_f_s1_pex = "$&q9b_f_s1_pex"
+end
+if q9b_f_s2_pex < 0
+  set q9b_f_s2_pex = none
+else
+  set q9b_f_s2_pex = "$&q9b_f_s2_pex"
+end
+if q9b_f_s3_pex < 0
+  set q9b_f_s3_pex = none
+else
+  set q9b_f_s3_pex = "$&q9b_f_s3_pex"
+end
+if tpd_pex < 0
+  set tpd_pex = none
+else
+  set tpd_pex = "$&tpd_pex"
+end
+set hcopydevtype=svg
+set curplottitle="Atharva-Kamat-2025102068-Q9"
+hardcopy q9_tpd.svg v(c0n) v(s0) v(s1) v(s2) v(s3) v(c4) xlimit 6.9000e-09 7.5000e-09 title 'Atharva-Kamat-2025102068-Q9'
+if $?batchmode = 0
+  plot v(c0n) v(s0) v(s1) v(s2) v(s3) v(c4) xlimit 6.9000e-09 7.5000e-09 title 'Atharva-Kamat-2025102068-Q9'
+end
+destroy all
+.endc
+.end

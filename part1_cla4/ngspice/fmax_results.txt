@@ -1,0 +1,9 @@
+Q10 f_max: errors = wrong output flop values (of 1061); slack = worst D margin - setup (>= 0: setup-safe)
+T 672p schematic: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 60.8606 ps, slack -20.4094 ps
+T 674p schematic: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 62.8612 ps, slack -18.4088 ps
+T 692p schematic: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 80.8808 ps, slack -0.389229 ps
+T 694p schematic: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 82.8808 ps, slack 1.61076 ps
+T 712p post-layout: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 65.5291 ps, slack -23.1709 ps
+T 714p post-layout: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 67.53 ps, slack -21.17 ps
+T 734p post-layout: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 87.5492 ps, slack -1.15081 ps
+T 736p post-layout: errors 0; worst D (0..4 = s0..s3, c4) 3, margin 89.5488 ps, slack 0.848795 ps

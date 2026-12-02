@@ -1,0 +1,14 @@
+* q6: all 512 (a, b, c0) at 1 GHz, schematic and post-layout
+* each output flop Q checked against a+b+c0 one cycle later
+* runs func_sch.cir, func_pex.cir
+* (each also runs alone) and writes func_results.txt
+* run: ngspice -b func.cir
+.control
+source func_sch.cir
+remcirc
+source func_pex.cir
+remcirc
+echo "Q6 functional, 512 vectors at T = 1 ns: errors schematic $nerr_sch, post-layout $nerr_pex (of 512)" > func_results.txt
+shell cat func_results.txt
+.endc
+.end

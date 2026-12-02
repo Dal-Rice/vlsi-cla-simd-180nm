@@ -1,0 +1,17 @@
+* q10: functional and setup-safe check at a few periods, schematic and post-layout
+* 1062 vectors: all 512 (a, b, c0) + the worst-case a/b transition set, one vector per clock
+* functional = all output flops right; setup-safe = each sum / c4 settles >= setup before the edge
+* setup by final value: sch su0 81.270 su1 11.990 ps, pex su0 88.700 su1 21.790 ps (dff_timing)
+* periods in the foreach lines (~3 min each)
+* runs fmax_sch.cir, fmax_pex.cir
+* (each also runs alone) and writes fmax_results.txt
+* run: ngspice -b fmax.cir
+.control
+echo "Q10 f_max: errors = wrong output flop values (of 1061); slack = worst D margin - setup (>= 0: setup-safe)" > fmax_results.txt
+source fmax_sch.cir
+remcirc
+source fmax_pex.cir
+remcirc
+shell cat fmax_results.txt
+.endc
+.end

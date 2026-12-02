@@ -1,0 +1,98 @@
+magic
+tech scmos
+timestamp 1795698288
+<< nwell >>
+rect -4 29 44 63
+<< ntransistor >>
+rect 7 9 9 13
+rect 15 9 17 17
+rect 23 9 25 17
+<< ptransistor >>
+rect 7 37 9 51
+rect 15 37 17 51
+rect 23 37 25 51
+<< ndiffusion >>
+rect 6 9 7 13
+rect 9 9 10 13
+rect 14 9 15 17
+rect 17 9 23 17
+rect 25 9 26 17
+<< pdiffusion >>
+rect 6 37 7 51
+rect 9 40 10 51
+rect 14 40 15 51
+rect 9 37 15 40
+rect 17 41 23 51
+rect 17 37 18 41
+rect 22 37 23 41
+rect 25 40 26 51
+rect 25 37 30 40
+<< ndcontact >>
+rect 2 9 6 13
+rect 10 9 14 17
+rect 26 9 30 17
+<< pdcontact >>
+rect 2 37 6 51
+rect 10 40 14 51
+rect 18 37 22 41
+rect 26 40 30 51
+<< psubstratepcontact >>
+rect 6 1 10 5
+rect 22 1 26 5
+<< nsubstratencontact >>
+rect 6 55 10 59
+rect 22 55 26 59
+<< polysilicon >>
+rect 7 51 9 54
+rect 15 51 17 54
+rect 23 51 25 54
+rect 7 30 9 37
+rect 15 31 17 37
+rect 23 31 25 37
+rect 6 26 9 30
+rect 7 13 9 26
+rect 15 17 17 26
+rect 23 17 25 26
+rect 7 6 9 9
+rect 15 6 17 9
+rect 23 6 25 9
+<< polycontact >>
+rect 2 26 6 30
+<< metal1 >>
+rect 0 59 40 60
+rect 0 55 6 59
+rect 10 55 22 59
+rect 26 55 40 59
+rect 0 54 40 55
+rect 2 51 6 54
+rect 14 47 26 51
+rect 18 34 38 37
+rect 34 23 38 34
+rect 10 20 38 23
+rect 10 17 14 20
+rect 2 6 6 9
+rect 26 6 30 9
+rect 0 5 40 6
+rect 0 1 6 5
+rect 10 1 22 5
+rect 26 1 40 5
+rect 0 0 40 1
+<< pm12contact >>
+rect 14 26 19 31
+rect 23 26 28 31
+<< labels >>
+rlabel metal1 0 0 40 6 0 GND
+port 1 nsew default bidirectional
+rlabel metal1 0 54 40 60 0 VDD
+port 2 nsew default bidirectional
+rlabel pm12contact 15 27 19 31 0 A
+port 3 nsew default input
+rlabel pm12contact 24 27 28 31 0 B
+port 4 nsew default input
+rlabel metal1 2 26 6 30 0 C
+port 5 nsew default input
+rlabel metal1 34 26 38 30 0 Y
+port 6 nsew default output
+<< properties >>
+string FIXED_BBOX 0 0 40 60
+<< end >>

@@ -1,0 +1,38 @@
+#!/bin/bash
+# drc, flat extraction and lvs of fa_top_v2 against ../ngspice/cla4_top.cir
+# results in drc_lvs_results.txt, extracted netlists in ext/
+set -e
+cd "$(dirname "$0")"
+TECH=SCN6M_DEEP.09.tech27
+TOOLS=.
+LOG=drc_lvs_results.txt
+: > $LOG
+mkdir -p ext
+
+# drc + flat extraction of one cell; the top-level labels are copied onto the flat copy
+drc_extract() {
+  c=$1
+  echo "== $c"
+  awk '$1 == "rlabel" {print "box "$3" "$4" "$5" "$6" ; label "$NF" c "$2}' $c.mag > ext/relabel_$c.tcl
+  cat > ext/drc_extract_$c.tcl <<EOF
+load $c
+select top cell
+expand
+drc check
+drc catchup
+puts "DRC $c: [drc list count total] errors"
+flatten -nolabels ${c}_flat
+load ${c}_flat
+source ext/relabel_$c.tcl
+save ext/${c}_flat
+extract do local
+extract all
+quit -noprompt
+EOF
+  magic -dnull -noconsole -T $TECH ext/drc_extract_$c.tcl </dev/null 2>&1 | grep -E "^DRC|rror" | tee -a $LOG
+  python3 $TOOLS/ext2sp.py ext ${c}_flat
+  python3 $TOOLS/ext2sp.py ext ${c}_flat --pex
+}
+
+drc_extract fa_top_v2
+python3 lvs.py ext/fa_top_v2_flat.spice ../ngspice/cla4_top.cir cla4_top ../ngspice/cells.cir ref | tee -a $LOG

@@ -1,0 +1,144 @@
+* q11: avg power (vdd only) at 1 GHz and at f_max (674 / 714 ps), random inputs (seed 1111): post-layout
+* 2 warm-up + 40 measured cycles; ideal clock source power printed apart
+* pdp = p(f_max) x q9 delay (188.794 / 218.111 ps)
+* appends its lines to power_results.txt (power.cir writes the header)
+* run: ngspice -b power_pex.cir   (or all parts: ngspice -b power.cir)
+.include cla4_top_pex.spice
+.options temp=27
+.param tclk=1n
+Xpex da0 da1 da2 da3 db0 db1 db2 db3 dc0 clk a0 a1 a2 a3 b0 b1 b2 b3 c0n s0 s1 s2 s3 c4 qs0 qs1 qs2 qs3 qc4 vdd 0 cla4_top_pex
+Vdd vdd 0 1.8
+Vck clk 0 PULSE(0 1.8 1n 50p 50p {tclk/2-50p} {tclk})
+Vda0 da0 0 PWL(0 0 {1n+4*tclk+tclk/2} 0 {1n+4*tclk+tclk/2+50p} 1.8 {1n+6*tclk+tclk/2} 1.8 
++ {1n+6*tclk+tclk/2+50p} 0 {1n+7*tclk+tclk/2} 0 {1n+7*tclk+tclk/2+50p} 1.8 {1n+9*tclk+tclk/2} 1.8 
++ {1n+9*tclk+tclk/2+50p} 0 {1n+11*tclk+tclk/2} 0 {1n+11*tclk+tclk/2+50p} 1.8 {1n+12*tclk+tclk/2} 1.8 
++ {1n+12*tclk+tclk/2+50p} 0 {1n+13*tclk+tclk/2} 0 {1n+13*tclk+tclk/2+50p} 1.8 {1n+17*tclk+tclk/2} 1.8 
++ {1n+17*tclk+tclk/2+50p} 0 {1n+18*tclk+tclk/2} 0 {1n+18*tclk+tclk/2+50p} 1.8 {1n+19*tclk+tclk/2} 1.8 
++ {1n+19*tclk+tclk/2+50p} 0 {1n+20*tclk+tclk/2} 0 {1n+20*tclk+tclk/2+50p} 1.8 {1n+21*tclk+tclk/2} 1.8 
++ {1n+21*tclk+tclk/2+50p} 0 {1n+23*tclk+tclk/2} 0 {1n+23*tclk+tclk/2+50p} 1.8 {1n+25*tclk+tclk/2} 1.8 
++ {1n+25*tclk+tclk/2+50p} 0 {1n+26*tclk+tclk/2} 0 {1n+26*tclk+tclk/2+50p} 1.8 {1n+27*tclk+tclk/2} 1.8 
++ {1n+27*tclk+tclk/2+50p} 0 {1n+28*tclk+tclk/2} 0 {1n+28*tclk+tclk/2+50p} 1.8 {1n+29*tclk+tclk/2} 1.8 
++ {1n+29*tclk+tclk/2+50p} 0 {1n+30*tclk+tclk/2} 0 {1n+30*tclk+tclk/2+50p} 1.8 {1n+34*tclk+tclk/2} 1.8 
++ {1n+34*tclk+tclk/2+50p} 0 {1n+36*tclk+tclk/2} 0 {1n+36*tclk+tclk/2+50p} 1.8 {1n+37*tclk+tclk/2} 1.8 
++ {1n+37*tclk+tclk/2+50p} 0 {1n+39*tclk+tclk/2} 0 {1n+39*tclk+tclk/2+50p} 1.8)
+Vdb0 db0 0 PWL(0 0 {1n+0*tclk+tclk/2} 0 {1n+0*tclk+tclk/2+50p} 1.8 {1n+6*tclk+tclk/2} 1.8 
++ {1n+6*tclk+tclk/2+50p} 0 {1n+7*tclk+tclk/2} 0 {1n+7*tclk+tclk/2+50p} 1.8 {1n+8*tclk+tclk/2} 1.8 
++ {1n+8*tclk+tclk/2+50p} 0 {1n+9*tclk+tclk/2} 0 {1n+9*tclk+tclk/2+50p} 1.8 {1n+10*tclk+tclk/2} 1.8 
++ {1n+10*tclk+tclk/2+50p} 0 {1n+13*tclk+tclk/2} 0 {1n+13*tclk+tclk/2+50p} 1.8 {1n+15*tclk+tclk/2} 1.8 
++ {1n+15*tclk+tclk/2+50p} 0 {1n+17*tclk+tclk/2} 0 {1n+17*tclk+tclk/2+50p} 1.8 {1n+18*tclk+tclk/2} 1.8 
++ {1n+18*tclk+tclk/2+50p} 0 {1n+19*tclk+tclk/2} 0 {1n+19*tclk+tclk/2+50p} 1.8 {1n+25*tclk+tclk/2} 1.8 
++ {1n+25*tclk+tclk/2+50p} 0 {1n+27*tclk+tclk/2} 0 {1n+27*tclk+tclk/2+50p} 1.8 {1n+31*tclk+tclk/2} 1.8 
++ {1n+31*tclk+tclk/2+50p} 0)
+Vda1 da1 0 PWL(0 1.8 {1n+0*tclk+tclk/2} 1.8 {1n+0*tclk+tclk/2+50p} 0 {1n+1*tclk+tclk/2} 0 
++ {1n+1*tclk+tclk/2+50p} 1.8 {1n+3*tclk+tclk/2} 1.8 {1n+3*tclk+tclk/2+50p} 0 {1n+6*tclk+tclk/2} 0 
++ {1n+6*tclk+tclk/2+50p} 1.8 {1n+10*tclk+tclk/2} 1.8 {1n+10*tclk+tclk/2+50p} 0 {1n+12*tclk+tclk/2} 0 
++ {1n+12*tclk+tclk/2+50p} 1.8 {1n+13*tclk+tclk/2} 1.8 {1n+13*tclk+tclk/2+50p} 0 {1n+15*tclk+tclk/2} 0 
++ {1n+15*tclk+tclk/2+50p} 1.8 {1n+16*tclk+tclk/2} 1.8 {1n+16*tclk+tclk/2+50p} 0 {1n+18*tclk+tclk/2} 0 
++ {1n+18*tclk+tclk/2+50p} 1.8 {1n+19*tclk+tclk/2} 1.8 {1n+19*tclk+tclk/2+50p} 0 {1n+20*tclk+tclk/2} 0 
++ {1n+20*tclk+tclk/2+50p} 1.8 {1n+23*tclk+tclk/2} 1.8 {1n+23*tclk+tclk/2+50p} 0 {1n+24*tclk+tclk/2} 0 
++ {1n+24*tclk+tclk/2+50p} 1.8 {1n+25*tclk+tclk/2} 1.8 {1n+25*tclk+tclk/2+50p} 0 {1n+26*tclk+tclk/2} 0 
++ {1n+26*tclk+tclk/2+50p} 1.8 {1n+30*tclk+tclk/2} 1.8 {1n+30*tclk+tclk/2+50p} 0 {1n+33*tclk+tclk/2} 0 
++ {1n+33*tclk+tclk/2+50p} 1.8 {1n+36*tclk+tclk/2} 1.8 {1n+36*tclk+tclk/2+50p} 0 {1n+38*tclk+tclk/2} 0 
++ {1n+38*tclk+tclk/2+50p} 1.8)
+Vdb1 db1 0 PWL(0 1.8 {1n+1*tclk+tclk/2} 1.8 {1n+1*tclk+tclk/2+50p} 0 {1n+2*tclk+tclk/2} 0 
++ {1n+2*tclk+tclk/2+50p} 1.8 {1n+3*tclk+tclk/2} 1.8 {1n+3*tclk+tclk/2+50p} 0 {1n+4*tclk+tclk/2} 0 
++ {1n+4*tclk+tclk/2+50p} 1.8 {1n+6*tclk+tclk/2} 1.8 {1n+6*tclk+tclk/2+50p} 0 {1n+10*tclk+tclk/2} 0 
++ {1n+10*tclk+tclk/2+50p} 1.8 {1n+11*tclk+tclk/2} 1.8 {1n+11*tclk+tclk/2+50p} 0 {1n+13*tclk+tclk/2} 0 
++ {1n+13*tclk+tclk/2+50p} 1.8 {1n+14*tclk+tclk/2} 1.8 {1n+14*tclk+tclk/2+50p} 0 {1n+15*tclk+tclk/2} 0 
++ {1n+15*tclk+tclk/2+50p} 1.8 {1n+18*tclk+tclk/2} 1.8 {1n+18*tclk+tclk/2+50p} 0 {1n+21*tclk+tclk/2} 0 
++ {1n+21*tclk+tclk/2+50p} 1.8 {1n+22*tclk+tclk/2} 1.8 {1n+22*tclk+tclk/2+50p} 0 {1n+23*tclk+tclk/2} 0 
++ {1n+23*tclk+tclk/2+50p} 1.8 {1n+24*tclk+tclk/2} 1.8 {1n+24*tclk+tclk/2+50p} 0 {1n+26*tclk+tclk/2} 0 
++ {1n+26*tclk+tclk/2+50p} 1.8 {1n+27*tclk+tclk/2} 1.8 {1n+27*tclk+tclk/2+50p} 0 {1n+28*tclk+tclk/2} 0 
++ {1n+28*tclk+tclk/2+50p} 1.8 {1n+29*tclk+tclk/2} 1.8 {1n+29*tclk+tclk/2+50p} 0 {1n+30*tclk+tclk/2} 0 
++ {1n+30*tclk+tclk/2+50p} 1.8 {1n+31*tclk+tclk/2} 1.8 {1n+31*tclk+tclk/2+50p} 0 {1n+34*tclk+tclk/2} 0 
++ {1n+34*tclk+tclk/2+50p} 1.8 {1n+37*tclk+tclk/2} 1.8 {1n+37*tclk+tclk/2+50p} 0 {1n+38*tclk+tclk/2} 0 
++ {1n+38*tclk+tclk/2+50p} 1.8 {1n+40*tclk+tclk/2} 1.8 {1n+40*tclk+tclk/2+50p} 0)
+Vda2 da2 0 PWL(0 1.8 {1n+1*tclk+tclk/2} 1.8 {1n+1*tclk+tclk/2+50p} 0 {1n+3*tclk+tclk/2} 0 
++ {1n+3*tclk+tclk/2+50p} 1.8 {1n+4*tclk+tclk/2} 1.8 {1n+4*tclk+tclk/2+50p} 0 {1n+6*tclk+tclk/2} 0 
++ {1n+6*tclk+tclk/2+50p} 1.8 {1n+7*tclk+tclk/2} 1.8 {1n+7*tclk+tclk/2+50p} 0 {1n+8*tclk+tclk/2} 0 
++ {1n+8*tclk+tclk/2+50p} 1.8 {1n+11*tclk+tclk/2} 1.8 {1n+11*tclk+tclk/2+50p} 0 {1n+12*tclk+tclk/2} 0 
++ {1n+12*tclk+tclk/2+50p} 1.8 {1n+17*tclk+tclk/2} 1.8 {1n+17*tclk+tclk/2+50p} 0 {1n+18*tclk+tclk/2} 0 
++ {1n+18*tclk+tclk/2+50p} 1.8 {1n+21*tclk+tclk/2} 1.8 {1n+21*tclk+tclk/2+50p} 0 {1n+23*tclk+tclk/2} 0 
++ {1n+23*tclk+tclk/2+50p} 1.8 {1n+24*tclk+tclk/2} 1.8 {1n+24*tclk+tclk/2+50p} 0 {1n+26*tclk+tclk/2} 0 
++ {1n+26*tclk+tclk/2+50p} 1.8 {1n+29*tclk+tclk/2} 1.8 {1n+29*tclk+tclk/2+50p} 0 {1n+32*tclk+tclk/2} 0 
++ {1n+32*tclk+tclk/2+50p} 1.8 {1n+33*tclk+tclk/2} 1.8 {1n+33*tclk+tclk/2+50p} 0 {1n+34*tclk+tclk/2} 0 
++ {1n+34*tclk+tclk/2+50p} 1.8 {1n+35*tclk+tclk/2} 1.8 {1n+35*tclk+tclk/2+50p} 0 {1n+37*tclk+tclk/2} 0 
++ {1n+37*tclk+tclk/2+50p} 1.8 {1n+38*tclk+tclk/2} 1.8 {1n+38*tclk+tclk/2+50p} 0 {1n+39*tclk+tclk/2} 0 
++ {1n+39*tclk+tclk/2+50p} 1.8 {1n+40*tclk+tclk/2} 1.8 {1n+40*tclk+tclk/2+50p} 0)
+Vdb2 db2 0 PWL(0 1.8 {1n+0*tclk+tclk/2} 1.8 {1n+0*tclk+tclk/2+50p} 0 {1n+1*tclk+tclk/2} 0 
++ {1n+1*tclk+tclk/2+50p} 1.8 {1n+2*tclk+tclk/2} 1.8 {1n+2*tclk+tclk/2+50p} 0 {1n+3*tclk+tclk/2} 0 
++ {1n+3*tclk+tclk/2+50p} 1.8 {1n+4*tclk+tclk/2} 1.8 {1n+4*tclk+tclk/2+50p} 0 {1n+6*tclk+tclk/2} 0 
++ {1n+6*tclk+tclk/2+50p} 1.8 {1n+9*tclk+tclk/2} 1.8 {1n+9*tclk+tclk/2+50p} 0 {1n+10*tclk+tclk/2} 0 
++ {1n+10*tclk+tclk/2+50p} 1.8 {1n+11*tclk+tclk/2} 1.8 {1n+11*tclk+tclk/2+50p} 0 {1n+12*tclk+tclk/2} 0 
++ {1n+12*tclk+tclk/2+50p} 1.8 {1n+13*tclk+tclk/2} 1.8 {1n+13*tclk+tclk/2+50p} 0 {1n+15*tclk+tclk/2} 0 
++ {1n+15*tclk+tclk/2+50p} 1.8 {1n+17*tclk+tclk/2} 1.8 {1n+17*tclk+tclk/2+50p} 0 {1n+18*tclk+tclk/2} 0 
++ {1n+18*tclk+tclk/2+50p} 1.8 {1n+19*tclk+tclk/2} 1.8 {1n+19*tclk+tclk/2+50p} 0 {1n+20*tclk+tclk/2} 0 
++ {1n+20*tclk+tclk/2+50p} 1.8 {1n+21*tclk+tclk/2} 1.8 {1n+21*tclk+tclk/2+50p} 0 {1n+22*tclk+tclk/2} 0 
++ {1n+22*tclk+tclk/2+50p} 1.8 {1n+23*tclk+tclk/2} 1.8 {1n+23*tclk+tclk/2+50p} 0 {1n+26*tclk+tclk/2} 0 
++ {1n+26*tclk+tclk/2+50p} 1.8 {1n+27*tclk+tclk/2} 1.8 {1n+27*tclk+tclk/2+50p} 0 {1n+29*tclk+tclk/2} 0 
++ {1n+29*tclk+tclk/2+50p} 1.8 {1n+32*tclk+tclk/2} 1.8 {1n+32*tclk+tclk/2+50p} 0 {1n+33*tclk+tclk/2} 0 
++ {1n+33*tclk+tclk/2+50p} 1.8 {1n+34*tclk+tclk/2} 1.8 {1n+34*tclk+tclk/2+50p} 0 {1n+40*tclk+tclk/2} 0 
++ {1n+40*tclk+tclk/2+50p} 1.8)
+Vda3 da3 0 PWL(0 0 {1n+2*tclk+tclk/2} 0 {1n+2*tclk+tclk/2+50p} 1.8 {1n+3*tclk+tclk/2} 1.8 
++ {1n+3*tclk+tclk/2+50p} 0 {1n+5*tclk+tclk/2} 0 {1n+5*tclk+tclk/2+50p} 1.8 {1n+6*tclk+tclk/2} 1.8 
++ {1n+6*tclk+tclk/2+50p} 0 {1n+7*tclk+tclk/2} 0 {1n+7*tclk+tclk/2+50p} 1.8 {1n+10*tclk+tclk/2} 1.8 
++ {1n+10*tclk+tclk/2+50p} 0 {1n+15*tclk+tclk/2} 0 {1n+15*tclk+tclk/2+50p} 1.8 {1n+18*tclk+tclk/2} 1.8 
++ {1n+18*tclk+tclk/2+50p} 0 {1n+19*tclk+tclk/2} 0 {1n+19*tclk+tclk/2+50p} 1.8 {1n+20*tclk+tclk/2} 1.8 
++ {1n+20*tclk+tclk/2+50p} 0 {1n+25*tclk+tclk/2} 0 {1n+25*tclk+tclk/2+50p} 1.8 {1n+26*tclk+tclk/2} 1.8 
++ {1n+26*tclk+tclk/2+50p} 0 {1n+29*tclk+tclk/2} 0 {1n+29*tclk+tclk/2+50p} 1.8 {1n+31*tclk+tclk/2} 1.8 
++ {1n+31*tclk+tclk/2+50p} 0 {1n+32*tclk+tclk/2} 0 {1n+32*tclk+tclk/2+50p} 1.8 {1n+34*tclk+tclk/2} 1.8 
++ {1n+34*tclk+tclk/2+50p} 0 {1n+35*tclk+tclk/2} 0 {1n+35*tclk+tclk/2+50p} 1.8 {1n+37*tclk+tclk/2} 1.8 
++ {1n+37*tclk+tclk/2+50p} 0 {1n+39*tclk+tclk/2} 0 {1n+39*tclk+tclk/2+50p} 1.8 {1n+40*tclk+tclk/2} 1.8 
++ {1n+40*tclk+tclk/2+50p} 0)
+Vdb3 db3 0 PWL(0 0 {1n+0*tclk+tclk/2} 0 {1n+0*tclk+tclk/2+50p} 1.8 {1n+1*tclk+tclk/2} 1.8 
++ {1n+1*tclk+tclk/2+50p} 0 {1n+4*tclk+tclk/2} 0 {1n+4*tclk+tclk/2+50p} 1.8 {1n+6*tclk+tclk/2} 1.8 
++ {1n+6*tclk+tclk/2+50p} 0 {1n+7*tclk+tclk/2} 0 {1n+7*tclk+tclk/2+50p} 1.8 {1n+8*tclk+tclk/2} 1.8 
++ {1n+8*tclk+tclk/2+50p} 0 {1n+9*tclk+tclk/2} 0 {1n+9*tclk+tclk/2+50p} 1.8 {1n+11*tclk+tclk/2} 1.8 
++ {1n+11*tclk+tclk/2+50p} 0 {1n+12*tclk+tclk/2} 0 {1n+12*tclk+tclk/2+50p} 1.8 {1n+17*tclk+tclk/2} 1.8 
++ {1n+17*tclk+tclk/2+50p} 0 {1n+19*tclk+tclk/2} 0 {1n+19*tclk+tclk/2+50p} 1.8 {1n+20*tclk+tclk/2} 1.8 
++ {1n+20*tclk+tclk/2+50p} 0 {1n+21*tclk+tclk/2} 0 {1n+21*tclk+tclk/2+50p} 1.8 {1n+24*tclk+tclk/2} 1.8 
++ {1n+24*tclk+tclk/2+50p} 0 {1n+25*tclk+tclk/2} 0 {1n+25*tclk+tclk/2+50p} 1.8 {1n+26*tclk+tclk/2} 1.8 
++ {1n+26*tclk+tclk/2+50p} 0 {1n+27*tclk+tclk/2} 0 {1n+27*tclk+tclk/2+50p} 1.8 {1n+30*tclk+tclk/2} 1.8 
++ {1n+30*tclk+tclk/2+50p} 0 {1n+32*tclk+tclk/2} 0 {1n+32*tclk+tclk/2+50p} 1.8 {1n+35*tclk+tclk/2} 1.8 
++ {1n+35*tclk+tclk/2+50p} 0 {1n+36*tclk+tclk/2} 0 {1n+36*tclk+tclk/2+50p} 1.8 {1n+39*tclk+tclk/2} 1.8 
++ {1n+39*tclk+tclk/2+50p} 0 {1n+40*tclk+tclk/2} 0 {1n+40*tclk+tclk/2+50p} 1.8)
+Vdc0 dc0 0 PWL(0 1.8 {1n+1*tclk+tclk/2} 1.8 {1n+1*tclk+tclk/2+50p} 0 {1n+2*tclk+tclk/2} 0 
++ {1n+2*tclk+tclk/2+50p} 1.8 {1n+7*tclk+tclk/2} 1.8 {1n+7*tclk+tclk/2+50p} 0 {1n+12*tclk+tclk/2} 0 
++ {1n+12*tclk+tclk/2+50p} 1.8 {1n+13*tclk+tclk/2} 1.8 {1n+13*tclk+tclk/2+50p} 0 {1n+15*tclk+tclk/2} 0 
++ {1n+15*tclk+tclk/2+50p} 1.8 {1n+16*tclk+tclk/2} 1.8 {1n+16*tclk+tclk/2+50p} 0 {1n+17*tclk+tclk/2} 0 
++ {1n+17*tclk+tclk/2+50p} 1.8 {1n+18*tclk+tclk/2} 1.8 {1n+18*tclk+tclk/2+50p} 0 {1n+21*tclk+tclk/2} 0 
++ {1n+21*tclk+tclk/2+50p} 1.8 {1n+24*tclk+tclk/2} 1.8 {1n+24*tclk+tclk/2+50p} 0 {1n+28*tclk+tclk/2} 0 
++ {1n+28*tclk+tclk/2+50p} 1.8 {1n+29*tclk+tclk/2} 1.8 {1n+29*tclk+tclk/2+50p} 0 {1n+31*tclk+tclk/2} 0 
++ {1n+31*tclk+tclk/2+50p} 1.8 {1n+32*tclk+tclk/2} 1.8 {1n+32*tclk+tclk/2+50p} 0 {1n+33*tclk+tclk/2} 0 
++ {1n+33*tclk+tclk/2+50p} 1.8 {1n+37*tclk+tclk/2} 1.8 {1n+37*tclk+tclk/2+50p} 0 {1n+38*tclk+tclk/2} 0 
++ {1n+38*tclk+tclk/2+50p} 1.8)
+.control
+foreach tp 1000p 714p
+  alterparam tclk = $tp
+  reset
+  let tc = $tp
+  let t1 = 1n + 2*tc
+  let t2 = 1n + 41*tc
+  let tstop = 1n + 43*tc
+  tran 5p $&tstop
+  meas tran iv AVG i(vdd) FROM=$&t1 TO=$&t2
+  let p = -1.8 * iv
+  let ick = -i(vck)
+  let ickp = ick * (ick gt 0)
+  meas tran ic AVG ickp FROM=$&t1 TO=$&t2
+  let pck = 1.8 * ic
+  let pdp = p * 218.111p
+  echo "T $tp post-layout: P_avg $&p W | clock C V^2 f $&pck W | P x Q9 t_pd $&pdp J" >> power_results.txt
+  if tc < 0.9n
+    let xb = t1 + 5*tc
+    set hcopydevtype=svg
+    set curplottitle="Atharva-Kamat-2025102068-Q11"
+    hardcopy power.svg -i(vdd) xlimit $&t1 $&xb title 'Atharva-Kamat-2025102068-Q11'
+    if $?batchmode = 0
+      plot -i(vdd) xlimit $&t1 $&xb title 'Atharva-Kamat-2025102068-Q11'
+    end
+  end
+  destroy all
+end
+.endc
+.end

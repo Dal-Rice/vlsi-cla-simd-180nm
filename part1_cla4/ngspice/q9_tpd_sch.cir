@@ -1,0 +1,157 @@
+* q9: worst c0 delay: schematic
+* a=1111 b=0000, c0 toggles (then a=0111); T = 2 ns
+* delay = c0n (c0 flop Q) 50% -> sum / c4 50%
+* run: ngspice -b q9_tpd_sch.cir   (or all parts: ngspice -b q9_tpd.cir)
+.include cla4_top.cir
+.options temp=27
+Xsch da0 da1 da2 da3 db0 db1 db2 db3 dc0 clk a0 a1 a2 a3 b0 b1 b2 b3 c0n s0 s1 s2 s3 c4 qs0 qs1 qs2 qs3 qc4 vdd cla4_top
+Vdd vdd 0 1.8
+Vck clk 0 PULSE(0 1.8 1n 50p 50p 9.5e-10 2e-09)
+Vda0 da0 0 PWL(0 0 4e-09 0 4.05e-09 1.8)
+Vdb0 db0 0 PWL(0 0)
+Vda1 da1 0 PWL(0 0 4e-09 0 4.05e-09 1.8)
+Vdb1 db1 0 PWL(0 0)
+Vda2 da2 0 PWL(0 0 4e-09 0 4.05e-09 1.8)
+Vdb2 db2 0 PWL(0 0)
+Vda3 da3 0 PWL(0 0 4e-09 0 4.05e-09 1.8 1.4e-08 1.8 1.405e-08 0)
+Vdb3 db3 0 PWL(0 0)
+Vdc0 dc0 0 PWL(0 0 6e-09 0 6.05e-09 1.8 8e-09 1.8 8.05e-09 0 1e-08 0 1.005e-08 1.8 1.2e-08 1.8 1.205e-08 0 
++ 1.6e-08 0 1.605e-08 1.8 1.8e-08 1.8 1.805e-08 0 2e-08 0 2.005e-08 1.8 2.2e-08 1.8 2.205e-08 0)
+.control
+tran 5p 2.7e-08
+let q9a_r_s0_sch = -1
+let q9a_r_s1_sch = -1
+let q9a_r_s2_sch = -1
+let q9a_r_s3_sch = -1
+let q9a_r_c4_sch = -1
+let q9a_f_s0_sch = -1
+let q9a_f_s1_sch = -1
+let q9a_f_s2_sch = -1
+let q9a_f_s3_sch = -1
+let q9a_f_c4_sch = -1
+let q9b_r_s0_sch = -1
+let q9b_r_s1_sch = -1
+let q9b_r_s2_sch = -1
+let q9b_r_s3_sch = -1
+let q9b_f_s0_sch = -1
+let q9b_f_s1_sch = -1
+let q9b_f_s2_sch = -1
+let q9b_f_s3_sch = -1
+meas tran q9a_r_s0_sch TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s0) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_s1_sch TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s1) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_s2_sch TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s2) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_s3_sch TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(s3) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_r_c4_sch TRIG v(c0n) VAL=0.9 TD=6.9000e-09 CROSS=1 TARG v(c4) VAL=0.9 TD=6.9000e-09 CROSS=1
+meas tran q9a_f_s0_sch TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s0) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_s1_sch TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s1) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_s2_sch TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s2) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_s3_sch TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s3) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9a_f_c4_sch TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(c4) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran q9b_r_s0_sch TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s0) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_r_s1_sch TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s1) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_r_s2_sch TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s2) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_r_s3_sch TRIG v(c0n) VAL=0.9 TD=1.6900e-08 CROSS=1 TARG v(s3) VAL=0.9 TD=1.6900e-08 CROSS=1
+meas tran q9b_f_s0_sch TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s0) VAL=0.9 TD=1.8900e-08 CROSS=1
+meas tran q9b_f_s1_sch TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s1) VAL=0.9 TD=1.8900e-08 CROSS=1
+meas tran q9b_f_s2_sch TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s2) VAL=0.9 TD=1.8900e-08 CROSS=1
+meas tran q9b_f_s3_sch TRIG v(c0n) VAL=0.9 TD=1.8900e-08 CROSS=1 TARG v(s3) VAL=0.9 TD=1.8900e-08 CROSS=1
+compose q9 values $&q9a_r_s0_sch $&q9a_r_s1_sch $&q9a_r_s2_sch $&q9a_r_s3_sch $&q9a_r_c4_sch $&q9a_f_s0_sch $&q9a_f_s1_sch $&q9a_f_s2_sch $&q9a_f_s3_sch $&q9a_f_c4_sch
+let tpd_sch = vecmax(q9)
+if q9a_r_s0_sch < 0
+  set q9a_r_s0_sch = none
+else
+  set q9a_r_s0_sch = "$&q9a_r_s0_sch"
+end
+if q9a_r_s1_sch < 0
+  set q9a_r_s1_sch = none
+else
+  set q9a_r_s1_sch = "$&q9a_r_s1_sch"
+end
+if q9a_r_s2_sch < 0
+  set q9a_r_s2_sch = none
+else
+  set q9a_r_s2_sch = "$&q9a_r_s2_sch"
+end
+if q9a_r_s3_sch < 0
+  set q9a_r_s3_sch = none
+else
+  set q9a_r_s3_sch = "$&q9a_r_s3_sch"
+end
+if q9a_r_c4_sch < 0
+  set q9a_r_c4_sch = none
+else
+  set q9a_r_c4_sch = "$&q9a_r_c4_sch"
+end
+if q9a_f_s0_sch < 0
+  set q9a_f_s0_sch = none
+else
+  set q9a_f_s0_sch = "$&q9a_f_s0_sch"
+end
+if q9a_f_s1_sch < 0
+  set q9a_f_s1_sch = none
+else
+  set q9a_f_s1_sch = "$&q9a_f_s1_sch"
+end
+if q9a_f_s2_sch < 0
+  set q9a_f_s2_sch = none
+else
+  set q9a_f_s2_sch = "$&q9a_f_s2_sch"
+end
+if q9a_f_s3_sch < 0
+  set q9a_f_s3_sch = none
+else
+  set q9a_f_s3_sch = "$&q9a_f_s3_sch"
+end
+if q9a_f_c4_sch < 0
+  set q9a_f_c4_sch = none
+else
+  set q9a_f_c4_sch = "$&q9a_f_c4_sch"
+end
+if q9b_r_s0_sch < 0
+  set q9b_r_s0_sch = none
+else
+  set q9b_r_s0_sch = "$&q9b_r_s0_sch"
+end
+if q9b_r_s1_sch < 0
+  set q9b_r_s1_sch = none
+else
+  set q9b_r_s1_sch = "$&q9b_r_s1_sch"
+end
+if q9b_r_s2_sch < 0
+  set q9b_r_s2_sch = none
+else
+  set q9b_r_s2_sch = "$&q9b_r_s2_sch"
+end
+if q9b_r_s3_sch < 0
+  set q9b_r_s3_sch = none
+else
+  set q9b_r_s3_sch = "$&q9b_r_s3_sch"
+end
+if q9b_f_s0_sch < 0
+  set q9b_f_s0_sch = none
+else
+  set q9b_f_s0_sch = "$&q9b_f_s0_sch"
+end
+if q9b_f_s1_sch < 0
+  set q9b_f_s1_sch = none
+else
+  set q9b_f_s1_sch = "$&q9b_f_s1_sch"
+end
+if q9b_f_s2_sch < 0
+  set q9b_f_s2_sch = none
+else
+  set q9b_f_s2_sch = "$&q9b_f_s2_sch"
+end
+if q9b_f_s3_sch < 0
+  set q9b_f_s3_sch = none
+else
+  set q9b_f_s3_sch = "$&q9b_f_s3_sch"
+end
+if tpd_sch < 0
+  set tpd_sch = none
+else
+  set tpd_sch = "$&tpd_sch"
+end
+destroy all
+.endc
+.end

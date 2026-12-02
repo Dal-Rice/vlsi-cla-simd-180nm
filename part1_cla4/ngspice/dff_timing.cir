@@ -1,0 +1,99 @@
+* q4: t_cq, setup, hold, glitch of the 4 flop types (a, b, c0, out), schematic and extracted
+* each flop in its own bench: ideal clock, 13 dummy flops on clk, d through 2 inverters
+* setup / hold = last 2 ps step where q is right and t_cq <= 1.1 x nominal
+* runs dff_timing_a_sch.cir, dff_timing_a_pex.cir, dff_timing_b_sch.cir, dff_timing_b_pex.cir, dff_timing_c0_sch.cir, dff_timing_c0_pex.cir, dff_timing_out_sch.cir, dff_timing_out_pex.cir
+* (each also runs alone) and writes dff_timing_results.txt
+* run: ngspice -b dff_timing.cir
+.control
+source dff_timing_a_sch.cir
+remcirc
+source dff_timing_a_pex.cir
+remcirc
+source dff_timing_b_sch.cir
+remcirc
+source dff_timing_b_pex.cir
+remcirc
+source dff_timing_c0_sch.cir
+remcirc
+source dff_timing_c0_pex.cir
+remcirc
+source dff_timing_out_sch.cir
+remcirc
+source dff_timing_out_pex.cir
+remcirc
+echo "Q4 flop timing, ideal clock (s; glitch V). sch = schematic cell, pex = extracted cell + layout wire C" > dff_timing_results.txt
+echo "a sch tcq_r = $tcq_r_a_sch" >> dff_timing_results.txt
+echo "a sch tcq_f = $tcq_f_a_sch" >> dff_timing_results.txt
+echo "a sch tccq_r = $tccq_r_a_sch" >> dff_timing_results.txt
+echo "a sch tccq_f = $tccq_f_a_sch" >> dff_timing_results.txt
+echo "a sch su1 = $su1_a_sch" >> dff_timing_results.txt
+echo "a sch su0 = $su0_a_sch" >> dff_timing_results.txt
+echo "a sch ho1 = $ho1_a_sch" >> dff_timing_results.txt
+echo "a sch ho0 = $ho0_a_sch" >> dff_timing_results.txt
+echo "a sch glitch = $glitch_a_sch" >> dff_timing_results.txt
+echo "a pex tcq_r = $tcq_r_a_pex" >> dff_timing_results.txt
+echo "a pex tcq_f = $tcq_f_a_pex" >> dff_timing_results.txt
+echo "a pex tccq_r = $tccq_r_a_pex" >> dff_timing_results.txt
+echo "a pex tccq_f = $tccq_f_a_pex" >> dff_timing_results.txt
+echo "a pex su1 = $su1_a_pex" >> dff_timing_results.txt
+echo "a pex su0 = $su0_a_pex" >> dff_timing_results.txt
+echo "a pex ho1 = $ho1_a_pex" >> dff_timing_results.txt
+echo "a pex ho0 = $ho0_a_pex" >> dff_timing_results.txt
+echo "a pex glitch = $glitch_a_pex" >> dff_timing_results.txt
+echo "b sch tcq_r = $tcq_r_b_sch" >> dff_timing_results.txt
+echo "b sch tcq_f = $tcq_f_b_sch" >> dff_timing_results.txt
+echo "b sch tccq_r = $tccq_r_b_sch" >> dff_timing_results.txt
+echo "b sch tccq_f = $tccq_f_b_sch" >> dff_timing_results.txt
+echo "b sch su1 = $su1_b_sch" >> dff_timing_results.txt
+echo "b sch su0 = $su0_b_sch" >> dff_timing_results.txt
+echo "b sch ho1 = $ho1_b_sch" >> dff_timing_results.txt
+echo "b sch ho0 = $ho0_b_sch" >> dff_timing_results.txt
+echo "b sch glitch = $glitch_b_sch" >> dff_timing_results.txt
+echo "b pex tcq_r = $tcq_r_b_pex" >> dff_timing_results.txt
+echo "b pex tcq_f = $tcq_f_b_pex" >> dff_timing_results.txt
+echo "b pex tccq_r = $tccq_r_b_pex" >> dff_timing_results.txt
+echo "b pex tccq_f = $tccq_f_b_pex" >> dff_timing_results.txt
+echo "b pex su1 = $su1_b_pex" >> dff_timing_results.txt
+echo "b pex su0 = $su0_b_pex" >> dff_timing_results.txt
+echo "b pex ho1 = $ho1_b_pex" >> dff_timing_results.txt
+echo "b pex ho0 = $ho0_b_pex" >> dff_timing_results.txt
+echo "b pex glitch = $glitch_b_pex" >> dff_timing_results.txt
+echo "c0 sch tcq_r = $tcq_r_c0_sch" >> dff_timing_results.txt
+echo "c0 sch tcq_f = $tcq_f_c0_sch" >> dff_timing_results.txt
+echo "c0 sch tccq_r = $tccq_r_c0_sch" >> dff_timing_results.txt
+echo "c0 sch tccq_f = $tccq_f_c0_sch" >> dff_timing_results.txt
+echo "c0 sch su1 = $su1_c0_sch" >> dff_timing_results.txt
+echo "c0 sch su0 = $su0_c0_sch" >> dff_timing_results.txt
+echo "c0 sch ho1 = $ho1_c0_sch" >> dff_timing_results.txt
+echo "c0 sch ho0 = $ho0_c0_sch" >> dff_timing_results.txt
+echo "c0 sch glitch = $glitch_c0_sch" >> dff_timing_results.txt
+echo "c0 pex tcq_r = $tcq_r_c0_pex" >> dff_timing_results.txt
+echo "c0 pex tcq_f = $tcq_f_c0_pex" >> dff_timing_results.txt
+echo "c0 pex tccq_r = $tccq_r_c0_pex" >> dff_timing_results.txt
+echo "c0 pex tccq_f = $tccq_f_c0_pex" >> dff_timing_results.txt
+echo "c0 pex su1 = $su1_c0_pex" >> dff_timing_results.txt
+echo "c0 pex su0 = $su0_c0_pex" >> dff_timing_results.txt
+echo "c0 pex ho1 = $ho1_c0_pex" >> dff_timing_results.txt
+echo "c0 pex ho0 = $ho0_c0_pex" >> dff_timing_results.txt
+echo "c0 pex glitch = $glitch_c0_pex" >> dff_timing_results.txt
+echo "out sch tcq_r = $tcq_r_out_sch" >> dff_timing_results.txt
+echo "out sch tcq_f = $tcq_f_out_sch" >> dff_timing_results.txt
+echo "out sch tccq_r = $tccq_r_out_sch" >> dff_timing_results.txt
+echo "out sch tccq_f = $tccq_f_out_sch" >> dff_timing_results.txt
+echo "out sch su1 = $su1_out_sch" >> dff_timing_results.txt
+echo "out sch su0 = $su0_out_sch" >> dff_timing_results.txt
+echo "out sch ho1 = $ho1_out_sch" >> dff_timing_results.txt
+echo "out sch ho0 = $ho0_out_sch" >> dff_timing_results.txt
+echo "out sch glitch = $glitch_out_sch" >> dff_timing_results.txt
+echo "out pex tcq_r = $tcq_r_out_pex" >> dff_timing_results.txt
+echo "out pex tcq_f = $tcq_f_out_pex" >> dff_timing_results.txt
+echo "out pex tccq_r = $tccq_r_out_pex" >> dff_timing_results.txt
+echo "out pex tccq_f = $tccq_f_out_pex" >> dff_timing_results.txt
+echo "out pex su1 = $su1_out_pex" >> dff_timing_results.txt
+echo "out pex su0 = $su0_out_pex" >> dff_timing_results.txt
+echo "out pex ho1 = $ho1_out_pex" >> dff_timing_results.txt
+echo "out pex ho0 = $ho0_out_pex" >> dff_timing_results.txt
+echo "out pex glitch = $glitch_out_pex" >> dff_timing_results.txt
+shell cat dff_timing_results.txt
+.endc
+.end

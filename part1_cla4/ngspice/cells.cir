@@ -1,0 +1,100 @@
+* cell library, widths in lambda (0.09 um), L = 2 lambda
+* every device gets AS/AD/PS/PD from ldiff = 5 lambda
+.include tsmc_180nm.txt
+.param lam=0.09u
+.param lmin={2*lam}
+.param ldiff={5*lam}
+
+* nmos / pmos wrappers (w in lambda)
+.subckt nf d g s b params: w=4
+M1 d g s b CMOSN W={w*lam} L={lmin}
++ AS={w*lam*ldiff} AD={w*lam*ldiff} PS={2*(w*lam+ldiff)} PD={2*(w*lam+ldiff)}
+.ends nf
+
+.subckt pf d g s b params: w=7
+M1 d g s b CMOSP W={w*lam} L={lmin}
++ AS={w*lam*ldiff} AD={w*lam*ldiff} PS={2*(w*lam+ldiff)} PD={2*(w*lam+ldiff)}
+.ends pf
+
+.subckt inv in out vdd gnd params: n=4 p=7
+Xp out in vdd vdd pf w={p}
+Xn out in gnd gnd nf w={n}
+.ends inv
+
+.subckt tspc d clk q qn vdd gnd params: s1p=14 s1n=4 s2p=7 s2n=12 s3p=14 s3n=8 o1n=8 o1p=15 o2n=4 o2p=7
+* tspc flop: stage 1, x = d' while clk low
+Xp1a n1 d   vdd vdd pf w={s1p}
+Xp1b x  clk n1  vdd pf w={s1p}
+Xn1  x  d   gnd gnd nf w={s1n}
+* stage 2, y precharged while clk low
+Xp2  y  clk vdd vdd pf w={s2p}
+Xn2a y  x   n2  gnd nf w={s2n}
+Xn2b n2 clk gnd gnd nf w={s2n}
+* stage 3, qb = y' while clk high
+Xp3  qb y   vdd vdd pf w={s3p}
+Xn3a qb clk n3  gnd nf w={s3n}
+Xn3b n3 y   gnd gnd nf w={s3n}
+* static inverters on the output (q, qn)
+Xo1 qb q  vdd gnd inv n={o1n} p={o1p}
+Xo2 q  qn vdd gnd inv n={o2n} p={o2p}
+.ends tspc
+
+* same flop, q only
+.subckt tspc_q d clk q vdd gnd params: s1p=14 s1n=4 s2p=7 s2n=12 s3p=14 s3n=8 o1n=8 o1p=14
+Xp1a n1 d   vdd vdd pf w={s1p}
+Xp1b x  clk n1  vdd pf w={s1p}
+Xn1  x  d   gnd gnd nf w={s1n}
+Xp2  y  clk vdd vdd pf w={s2p}
+Xn2a y  x   n2  gnd nf w={s2n}
+Xn2b n2 clk gnd gnd nf w={s2n}
+Xp3  qb y   vdd vdd pf w={s3p}
+Xn3a qb clk n3  gnd nf w={s3n}
+Xn3b n3 y   gnd gnd nf w={s3n}
+Xo1 qb q  vdd gnd inv n={o1n} p={o1p}
+.ends tspc_q
+
+* logic cells, m = size multiple
+* nand2 (a is the late input, kept next to y)
+.subckt nand2 a b y vdd gnd params: m=1
+Xpa y a vdd vdd pf w={7*m}
+Xpb y b vdd vdd pf w={7*m}
+Xna y a nn gnd nf w={8*m}
+Xnb nn b gnd gnd nf w={8*m}
+.ends nand2
+
+* aoi21: y = (a.b + c)', a next to y
+.subckt aoi21 a b c y vdd gnd params: m=1
+Xna y  a na  gnd nf w={8*m}
+Xnb na b gnd gnd nf w={8*m}
+Xnc y  c gnd gnd nf w={4*m}
+Xpc pc c vdd vdd pf w={14*m}
+Xpa y  a pc  vdd pf w={14*m}
+Xpb y  b pc  vdd pf w={14*m}
+.ends aoi21
+
+* tg mux: y = s ? d1 : d0
+.subckt tgmux s sb d1 d0 y vdd gnd params: m=1
+Xn1 y s  d1 gnd nf w={4*m}
+Xp1 y sb d1 vdd pf w={7*m}
+Xn0 y sb d0 gnd nf w={4*m}
+Xp0 y s  d0 vdd pf w={7*m}
+.ends tgmux
+
+* nor2, a next to y in the pmos stack
+.subckt nor2 a b y vdd gnd params: m=1
+Xna y  a gnd gnd nf w={4*m}
+Xnb y  b gnd gnd nf w={4*m}
+Xpa y  a pb  vdd pf w={14*m}
+Xpb pb b vdd vdd pf w={14*m}
+.ends nor2
+
+* oai21: y = ((a + b).c)', a next to y
+.subckt oai21 a b c y vdd gnd params: m=1
+Xna y  a nc  gnd nf w={8*m}
+Xnb y  b nc  gnd nf w={8*m}
+Xnc nc c gnd gnd nf w={8*m}
+Xpa y  a pb  vdd pf w={14*m}
+Xpb pb b vdd vdd pf w={14*m}
+Xpc y  c vdd vdd pf w={7*m}
+.ends oai21
+

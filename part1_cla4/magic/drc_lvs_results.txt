@@ -1,0 +1,7 @@
+DRC fa_top_v2: 0 errors
+layout 406 devices (362 merged); reference A 364 (362)
+schematic nets matched by name: 79; by topology only (no layout label): 0
+net classes equal: True; device classes equal: True; named nets with a different neighbourhood: 0 []
+reference B (332 devices): gate-width totals over 128 (type, named gate net) pairs, differences 0 []
+total W (lambda): layout n 1496 p 2222; schematic n 1496 p 2222
+LVS fa_top_v2_flat.spice: MATCH

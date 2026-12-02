@@ -1,0 +1,229 @@
+* q4: t_cq, setup, hold, glitch of the 4 flop types (a, b, c0, out), schematic and extracted: flop c0, post-layout
+* each flop in its own bench: ideal clock, 13 dummy flops on clk, d through 2 inverters
+* setup / hold = last 2 ps step where q is right and t_cq <= 1.1 x nominal
+* run: ngspice -b dff_timing_c0_pex.cir   (or all parts: ngspice -b dff_timing.cir)
+.include tsmc_180nm.txt
+.options temp=27
+.subckt inv in out VDD GND params: n=4 p=7
+MN out in GND GND CMOSN W={n*0.09u} L=0.18u AS={n*0.09u*0.45u} AD={n*0.09u*0.45u} PS={2*(n*0.09u+0.45u)} PD={2*(n*0.09u+0.45u)}
+MP out in VDD VDD CMOSP W={p*0.09u} L=0.18u AS={p*0.09u*0.45u} AD={p*0.09u*0.45u} PS={2*(p*0.09u+0.45u)} PD={2*(p*0.09u+0.45u)}
+.ends inv
+.subckt tspc D CLK QB VDD GND
+MP1A n1 D VDD VDD CMOSP w=1.26u l=0.18u ad=0.567p as=0.567p pd=3.42u ps=3.42u
+MP1B X CLK n1 VDD CMOSP w=1.26u l=0.18u ad=0.567p as=0.567p pd=3.42u ps=3.42u
+MN1 X D GND GND CMOSN w=0.36u l=0.18u ad=0.162p as=0.162p pd=1.62u ps=1.62u
+MP2 Y CLK VDD VDD CMOSP w=0.63u l=0.18u ad=0.2835p as=0.2835p pd=2.16u ps=2.16u
+MN2A Y X n2 GND CMOSN w=1.08u l=0.18u ad=0.486p as=0.486p pd=3.06u ps=3.06u
+MN2B n2 CLK GND GND CMOSN w=1.08u l=0.18u ad=0.486p as=0.486p pd=3.06u ps=3.06u
+MP3 QB Y VDD VDD CMOSP w=1.26u l=0.18u ad=0.567p as=0.567p pd=3.42u ps=3.42u
+MN3A QB CLK n3 GND CMOSN w=0.72u l=0.18u ad=0.324p as=0.324p pd=2.34u ps=2.34u
+MN3B n3 Y GND GND CMOSN w=0.72u l=0.18u ad=0.324p as=0.324p pd=2.34u ps=2.34u
+.ends
+.subckt flop_c0_ext D CLK Q VDD GND
+M0 Q QB GND GND CMOSN w=0.72u l=0.18u ad=0.1944p pd=1.26u as=0.324p ps=2.34u   $ nfet W=8 L=2 gate=QB
+M1 GND QB Q GND CMOSN w=0.72u l=0.18u ad=0.324p pd=2.34u as=0.1944p ps=1.26u   $ nfet W=8 L=2 gate=QB
+M2 a_49_9 CLK QB GND CMOSN w=0.72u l=0.18u ad=0.1944p pd=1.26u as=0.324p ps=2.34u   $ nfet W=8 L=2 gate=CLK
+M3 GND Y a_49_9 GND CMOSN w=0.72u l=0.18u ad=0.6642p pd=2.34u as=0.1944p ps=1.26u   $ nfet W=8 L=2 gate=Y
+M4 a_25_9 CLK GND GND CMOSN w=1.08u l=0.18u ad=0.2916p pd=1.62u as=0.6642p ps=2.34u   $ nfet W=12 L=2 gate=CLK
+M5 Y X a_25_9 GND CMOSN w=1.08u l=0.18u ad=0.486p pd=3.06u as=0.2916p ps=1.62u   $ nfet W=12 L=2 gate=X
+M6 GND D X GND CMOSN w=0.36u l=0.18u ad=0.162p pd=1.62u as=0.162p ps=1.62u   $ nfet W=4 L=2 gate=D
+M7 Q QB VDD VDD CMOSP w=1.26u l=0.18u ad=0.3402p pd=1.8u as=0.567p ps=3.42u   $ pfet W=14 L=2 gate=QB
+M8 VDD QB Q VDD CMOSP w=1.26u l=0.18u ad=0.567p pd=3.42u as=0.3402p ps=1.8u   $ pfet W=14 L=2 gate=QB
+M9 VDD Y QB VDD CMOSP w=1.26u l=0.18u ad=0.5346p pd=2.52u as=0.567p ps=3.42u   $ pfet W=14 L=2 gate=Y
+M10 Y CLK VDD VDD CMOSP w=0.63u l=0.18u ad=0.2835p pd=2.16u as=0.5346p ps=2.52u   $ pfet W=7 L=2 gate=CLK
+M11 a_9_37 CLK X VDD CMOSP w=1.26u l=0.18u ad=0.3402p pd=1.8u as=0.567p ps=3.42u   $ pfet W=14 L=2 gate=CLK
+M12 VDD D a_9_37 VDD CMOSP w=1.26u l=0.18u ad=0.567p pd=3.42u as=0.3402p ps=1.8u   $ pfet W=14 L=2 gate=D
+C0 Q GND 42.3987a
+C1 X GND 157.608a
+C2 QB GND 384.894a
+C3 Y GND 248.024a
+C4 D GND 198.204a
+C5 CLK GND 546.263a
+C6 VDD GND 3527.91a
+C7 GND a_49_9 0.170067a
+C8 VDD Y 104.873a
+C9 VDD D 52.3033a
+C10 X Y 498.618a
+C11 X D 46.8499a
+C12 GND Q 219.993a
+C13 Q QB 102.366a
+C14 GND a_25_9 0.170067a
+C15 X a_9_37 0.141723a
+C16 a_9_37 VDD 0.170067a
+C17 X VDD 76.989a
+C18 Y a_25_9 9.17668a
+C19 GND QB 164.766a
+C20 GND CLK 44.6716a
+C21 VDD Q 354.154a
+C22 CLK QB 0.726915a
+C23 GND D 1.85655a
+C24 GND Y 90.5296a
+C25 Y QB 1.33129a
+C26 D CLK 22.662a
+C27 Y CLK 149.434a
+C28 X GND 97.3743a
+C29 VDD QB 256.927a
+C30 VDD CLK 162.717a
+C31 X CLK 39.7062a
+.ends
+.param v0=0 v1=1.8 v2=1.8 ta=2n tb=20n
+Vdd vdd 0 1.8
+Vck clk 0 PULSE(0 1.8 1n 50p 50p 950p 2n)
+Vdm dmy 0 PULSE(0 1.8 0.3n 50p 50p 1.95n 4n)
+Xdm0 dmy clk dqb0 vdd 0 tspc
+Xdm1 dmy clk dqb1 vdd 0 tspc
+Xdm2 dmy clk dqb2 vdd 0 tspc
+Xdm3 dmy clk dqb3 vdd 0 tspc
+Xdm4 dmy clk dqb4 vdd 0 tspc
+Xdm5 dmy clk dqb5 vdd 0 tspc
+Xdm6 dmy clk dqb6 vdd 0 tspc
+Xdm7 dmy clk dqb7 vdd 0 tspc
+Xdm8 dmy clk dqb8 vdd 0 tspc
+Xdm9 dmy clk dqb9 vdd 0 tspc
+Xdm10 dmy clk dqb10 vdd 0 tspc
+Xdm11 dmy clk dqb11 vdd 0 tspc
+Xdm12 dmy clk dqb12 vdd 0 tspc
+Vd ds 0 PWL(0 {v0} {ta} {v0} {ta+50p} {v1} {tb} {v1} {tb+50p} {v2})
+Xdb1 ds db vdd 0 inv n=4 p=7
+Xdb2 db d vdd 0 inv n=4 p=7
+Xff d clk q vdd 0 flop_c0_ext
+XLq q ql vdd 0 inv n=51 p=88
+Cwclk clk 0 1.99424e-14
+Cwq q 0 8.17205e-15
+.control
+alterparam v0 = 0
+alterparam v1 = 1.8
+alterparam v2 = 1.8
+alterparam ta = 2n
+alterparam tb = 20n
+reset
+tran 1p 5n
+meas tran tcq_r TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=0.9 TD=2.5n RISE=1
+meas tran tccq_r TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=0.09 TD=2.5n RISE=1
+set tcq_r_c0_pex = "$&tcq_r"
+set tccq_r_c0_pex = "$&tccq_r"
+destroy all
+alterparam v0 = 1.8
+alterparam v1 = 0
+alterparam v2 = 0
+alterparam ta = 2n
+alterparam tb = 20n
+reset
+tran 1p 5n
+meas tran tcq_f TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=0.9 TD=2.5n FALL=1
+meas tran tccq_f TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=1.71 TD=2.5n FALL=1
+set tcq_f_c0_pex = "$&tcq_f"
+set tccq_f_c0_pex = "$&tccq_f"
+destroy all
+alterparam v0 = 0
+alterparam v1 = 0
+alterparam v2 = 0
+alterparam ta = 2n
+alterparam tb = 20n
+reset
+tran 1p 5n
+meas tran glitch MAX v(q) FROM=2.6n TO=3.9n
+set glitch_c0_pex = "$&glitch"
+destroy all
+set su1_c0_pex = none
+foreach s 200 198 196 194 192 190 188 186 184 182 180 178 176 174 172 170 168 166 164 162 160 158 156 154 152 150 148 146 144 142 140 138 136 134 132 130 128 126 124 122 120 118 116 114 112 110 108 106 104 102 100 98 96 94 92 90 88 86 84 82 80 78 76 74 72 70 68 66 64 62 60 58 56 54 52 50 48 46 44 42 40 38 36 34 32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2 0 -2 -4 -6 -8 -10 -12 -14 -16 -18 -20 -22 -24 -26 -28 -30 -32 -34 -36 -38 -40 -42 -44 -46 -48 -50 -52 -54 -56 -58 -60
+  let tav = 3n - $s*1p
+  let tbv = 20n
+  alterparam v0 = 0
+  alterparam v1 = 1.8
+  alterparam v2 = 1.8
+  alterparam ta = $&tav
+  alterparam tb = $&tbv
+  reset
+  tran 1p 5n
+  meas tran tck WHEN v(clk)=0.9 TD=2.5n RISE=1
+  let tq = 1
+  meas tran tq TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=0.9 TD=2.5n RISE=1
+  meas tran qe FIND v(q) AT=4.8n
+  meas tran dx WHEN v(d)=0.9 CROSS=1
+  if (qe gt 0.9) and (tq le 1.1*$tcq_r_c0_pex)
+    let r = tck - dx
+    set su1_c0_pex = "$&r"
+    destroy all
+  else
+    destroy all
+    break
+  end
+end
+set su0_c0_pex = none
+foreach s 200 198 196 194 192 190 188 186 184 182 180 178 176 174 172 170 168 166 164 162 160 158 156 154 152 150 148 146 144 142 140 138 136 134 132 130 128 126 124 122 120 118 116 114 112 110 108 106 104 102 100 98 96 94 92 90 88 86 84 82 80 78 76 74 72 70 68 66 64 62 60 58 56 54 52 50 48 46 44 42 40 38 36 34 32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2 0 -2 -4 -6 -8 -10 -12 -14 -16 -18 -20 -22 -24 -26 -28 -30 -32 -34 -36 -38 -40 -42 -44 -46 -48 -50 -52 -54 -56 -58 -60
+  let tav = 3n - $s*1p
+  let tbv = 20n
+  alterparam v0 = 1.8
+  alterparam v1 = 0
+  alterparam v2 = 0
+  alterparam ta = $&tav
+  alterparam tb = $&tbv
+  reset
+  tran 1p 5n
+  meas tran tck WHEN v(clk)=0.9 TD=2.5n RISE=1
+  let tq = 1
+  meas tran tq TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=0.9 TD=2.5n FALL=1
+  meas tran qe FIND v(q) AT=4.8n
+  meas tran dx WHEN v(d)=0.9 CROSS=1
+  if (qe lt 0.9) and (tq le 1.1*$tcq_f_c0_pex)
+    let r = tck - dx
+    set su0_c0_pex = "$&r"
+    destroy all
+  else
+    destroy all
+    break
+  end
+end
+set ho1_c0_pex = none
+foreach s 200 198 196 194 192 190 188 186 184 182 180 178 176 174 172 170 168 166 164 162 160 158 156 154 152 150 148 146 144 142 140 138 136 134 132 130 128 126 124 122 120 118 116 114 112 110 108 106 104 102 100 98 96 94 92 90 88 86 84 82 80 78 76 74 72 70 68 66 64 62 60 58 56 54 52 50 48 46 44 42 40 38 36 34 32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2 0 -2 -4 -6 -8 -10 -12 -14 -16 -18 -20 -22 -24 -26 -28 -30 -32 -34 -36 -38 -40 -42 -44 -46 -48 -50 -52 -54 -56 -58 -60 -62 -64 -66 -68 -70 -72 -74 -76 -78 -80 -82 -84 -86 -88 -90 -92 -94 -96 -98 -100
+  let tav = 1.5n
+  let tbv = 3n + $s*1p
+  alterparam v0 = 0
+  alterparam v1 = 1.8
+  alterparam v2 = 0
+  alterparam ta = $&tav
+  alterparam tb = $&tbv
+  reset
+  tran 1p 5n
+  meas tran tck WHEN v(clk)=0.9 TD=2.5n RISE=1
+  let tq = 1
+  meas tran tq TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=0.9 TD=2.5n RISE=1
+  meas tran qe FIND v(q) AT=4.8n
+  meas tran dx WHEN v(d)=0.9 CROSS=2
+  if (qe gt 0.9) and (tq le 1.1*$tcq_r_c0_pex)
+    let r = dx - tck
+    set ho1_c0_pex = "$&r"
+    destroy all
+  else
+    destroy all
+    break
+  end
+end
+set ho0_c0_pex = none
+foreach s 200 198 196 194 192 190 188 186 184 182 180 178 176 174 172 170 168 166 164 162 160 158 156 154 152 150 148 146 144 142 140 138 136 134 132 130 128 126 124 122 120 118 116 114 112 110 108 106 104 102 100 98 96 94 92 90 88 86 84 82 80 78 76 74 72 70 68 66 64 62 60 58 56 54 52 50 48 46 44 42 40 38 36 34 32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2 0 -2 -4 -6 -8 -10 -12 -14 -16 -18 -20 -22 -24 -26 -28 -30 -32 -34 -36 -38 -40 -42 -44 -46 -48 -50 -52 -54 -56 -58 -60 -62 -64 -66 -68 -70 -72 -74 -76 -78 -80 -82 -84 -86 -88 -90 -92 -94 -96 -98 -100
+  let tav = 1.5n
+  let tbv = 3n + $s*1p
+  alterparam v0 = 1.8
+  alterparam v1 = 0
+  alterparam v2 = 1.8
+  alterparam ta = $&tav
+  alterparam tb = $&tbv
+  reset
+  tran 1p 5n
+  meas tran tck WHEN v(clk)=0.9 TD=2.5n RISE=1
+  let tq = 1
+  meas tran tq TRIG v(clk) VAL=0.9 TD=2.5n RISE=1 TARG v(q) VAL=0.9 TD=2.5n FALL=1
+  meas tran qe FIND v(q) AT=4.8n
+  meas tran dx WHEN v(d)=0.9 CROSS=2
+  if (qe lt 0.9) and (tq le 1.1*$tcq_f_c0_pex)
+    let r = dx - tck
+    set ho0_c0_pex = "$&r"
+    destroy all
+  else
+    destroy all
+    break
+  end
+end
+.endc
+.end
