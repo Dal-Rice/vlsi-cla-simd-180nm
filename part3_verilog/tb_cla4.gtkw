@@ -1,0 +1,48 @@
+[dumpfile] "tb_cla4.vcd"
+[timestart] 510000
+[size] 1600 900
+*-14.000000 510000
+@200
+-Registered top (Q9 520-560 ns, worst a/b 560-580 ns)
+@28
+tb_cla4.clk
+@22
+tb_cla4.ra[3:0]
+tb_cla4.rb[3:0]
+@28
+tb_cla4.rcin
+@200
+-flop outputs into the core (c0n = cin inverted)
+@22
+tb_cla4.dut_top.qa[3:0]
+tb_cla4.dut_top.qb[3:0]
+@28
+tb_cla4.dut_top.c0n
+@200
+-CLA core carries and sum nodes
+@28
+tb_cla4.dut_top.Xcore.Xcla.c1
+tb_cla4.dut_top.Xcore.Xcla.c2
+tb_cla4.dut_top.Xcore.Xcla.c3
+tb_cla4.dut_top.c4
+@22
+tb_cla4.dut_top.sum[3:0]
+@200
+-registered outputs (one edge after the inputs are captured)
+@22
+tb_cla4.rs[3:0]
+@28
+tb_cla4.rcout
+@200
+-Combinational exhaustive (0-512 ns)
+@22
+tb_cla4.a[3:0]
+tb_cla4.b[3:0]
+@28
+tb_cla4.cin
+@22
+tb_cla4.s_b3[3:0]
+tb_cla4.s_ref[3:0]
+@28
+tb_cla4.c_b3
+tb_cla4.c_ref

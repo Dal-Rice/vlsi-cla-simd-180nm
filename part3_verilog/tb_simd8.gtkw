@@ -1,0 +1,38 @@
+[dumpfile] "tb_simd8.vcd"
+[timestart] 262140000
+[size] 1600 900
+*-16.000000 262140000
+@200
+-Registered SIMD top (spec FF+00 262.15-262.19 us, mode 1 gating 262.19-262.23 us)
+@28
+tb_simd8.clk
+@25
+tb_simd8.phase[96:1]
+@28
+tb_simd8.rmode
+tb_simd8.rcin
+@22
+tb_simd8.ra[7:0]
+tb_simd8.rb[7:0]
+@200
+-inside: mode flop (stores ~mode), CLA0 carry-out, gated carry into CLA1 (inverted)
+@28
+tb_simd8.dut_top.modeb
+tb_simd8.dut_top.c0n
+tb_simd8.dut_top.c4_lo
+tb_simd8.dut_top.Xcore.cin_b_hi
+tb_simd8.dut_top.c4_hi
+@22
+tb_simd8.dut_top.sum[7:0]
+@200
+-registered outputs: SIMD and baseline (baseline always 8-bit)
+@22
+tb_simd8.rs[7:0]
+@28
+tb_simd8.rcl
+tb_simd8.rch
+@22
+tb_simd8.rs_bs[7:0]
+@28
+tb_simd8.rcl_bs
+tb_simd8.rch_bs
