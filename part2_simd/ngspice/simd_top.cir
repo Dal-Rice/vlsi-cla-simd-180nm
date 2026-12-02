@@ -1,0 +1,98 @@
+* simd_top: 8-bit simd adder, 2 cla halves + nand2 carry gate + mode flop, ideal clock
+* all supplies on vdd, node 0 = ground
+.include ../../part1_cla4/ngspice/cells.cir
+.subckt pg_block a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b g0b g1b g2b g3b g2 t0b t1b t2b t3b t2 p0 p1 p2 p3 p0b p1b p2b p3b vdd gnd
+Xgn0 a0 b0 g0b vdd gnd nand2 m=2
+Xtn0 a0 b0 t0b vdd gnd nor2 m=2
+Xpt0 a0 a0b b0 b0b p0b vdd gnd tgmux m=1
+Xpi0 p0b p0 vdd gnd inv n=4 p=7
+Xgn1 a1 b1 g1b vdd gnd nand2 m=2
+Xtn1 a1 b1 t1b vdd gnd nor2 m=2
+Xpt1 a1 a1b b1 b1b p1b vdd gnd tgmux m=1
+Xpi1 p1b p1 vdd gnd inv n=4 p=7
+Xgn2 a2 b2 g2b vdd gnd nand2 m=2
+Xtn2 a2 b2 t2b vdd gnd nor2 m=2
+Xpt2 a2 a2b b2 b2b p2b vdd gnd tgmux m=1
+Xpi2 p2b p2 vdd gnd inv n=4 p=7
+Xgn3 a3 b3 g3b vdd gnd nand2 m=2
+Xtn3 a3 b3 t3b vdd gnd nor2 m=2
+Xpt3 a3 a3b b3 b3b p3b vdd gnd tgmux m=1
+Xpi3 p3b p3 vdd gnd inv n=4 p=7
+Xgi2 g2b g2 vdd gnd inv n=4 p=7
+Xti2 t2b t2 vdd gnd inv n=8 p=14
+.ends pg_block
+.subckt cla_block g0b g1b g2b g3b g2 t0b t1b t2b t3b t2 cin_b c1 c2 c3 c4 c1b c2b c3b vdd gnd
+Xg10 g0b t1b g1b G10 vdd gnd oai21 m=2
+Xt10 t1b t0b T10 vdd gnd nor2 m=2
+Xg32 g2b t3b g3b G32 vdd gnd oai21 m=2
+Xt32 t3b t2b T32 vdd gnd nor2 m=2
+Xig10 G10 G10b vdd gnd inv n=8 p=14
+Xit10 T10 T10b vdd gnd inv n=4 p=7
+Xg20 G10 t2 g2 G20b vdd gnd aoi21 m=1
+Xt20 T10 t2 T20b vdd gnd nand2 m=1
+Xg30 G10 T32 G32 G30b vdd gnd aoi21 m=1
+Xt30 T32 T10 T30b vdd gnd nand2 m=1
+Xc1 cin_b t0b g0b c1 vdd gnd oai21 m=1
+Xc2 cin_b T10b G10b c2 vdd gnd oai21 m=1
+Xc3 cin_b T20b G20b c3 vdd gnd oai21 m=1
+Xc4 cin_b T30b G30b c4 vdd gnd oai21 m=1
+Xic1 c1 c1b vdd gnd inv n=8 p=14
+Xic2 c2 c2b vdd gnd inv n=8 p=14
+Xic3 c3 c3b vdd gnd inv n=8 p=14
+.ends cla_block
+.subckt sum_block p0 p1 p2 p3 p0b p1b p2b p3b cin_b c1 c2 c3 c1b c2b c3b s0 s1 s2 s3 vdd gnd
+Xic0 cin_b c0 vdd gnd inv n=4 p=7
+Xs0 p0 p0b cin_b c0 s0 vdd gnd tgmux m=1
+Xs1 p1 p1b c1b c1 s1 vdd gnd tgmux m=1
+Xs2 p2 p2b c2b c2 s2 vdd gnd tgmux m=1
+Xs3 p3 p3b c3b c3 s3 vdd gnd tgmux m=1
+.ends sum_block
+.subckt simd_top da0 da1 da2 da3 da4 da5 da6 da7 db0 db1 db2 db3 db4 db5 db6 db7 dc0 dc0h dmode clk a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0n c4l cinbh c4h s0 s1 s2 s3 s4 s5 s6 s7 qs0 qs1 qs2 qs3 qs4 qs5 qs6 qs7 qcl qch modeb vdd
+Xpg0 a0 a1 a2 a3 a0b a1b a2b a3b b0 b1 b2 b3 b0b b1b b2b b3b h0g0b h0g1b h0g2b h0g3b h0g2 h0t0b h0t1b h0t2b h0t3b h0t2 h0p0 h0p1 h0p2 h0p3 h0p0b h0p1b h0p2b h0p3b vdd 0 pg_block
+Xcla0 h0g0b h0g1b h0g2b h0g3b h0g2 h0t0b h0t1b h0t2b h0t3b h0t2 c0n h0c1 h0c2 h0c3 c4l h0c1b h0c2b h0c3b vdd 0 cla_block
+Xsum0 h0p0 h0p1 h0p2 h0p3 h0p0b h0p1b h0p2b h0p3b c0n h0c1 h0c2 h0c3 h0c1b h0c2b h0c3b s0 s1 s2 s3 vdd 0 sum_block
+Xcg c4l modeb cinbh vdd 0 nand2 m=3
+Xpg1 a4 a5 a6 a7 a4b a5b a6b a7b b4 b5 b6 b7 b4b b5b b6b b7b h1g0b h1g1b h1g2b h1g3b h1g2 h1t0b h1t1b h1t2b h1t3b h1t2 h1p0 h1p1 h1p2 h1p3 h1p0b h1p1b h1p2b h1p3b vdd 0 pg_block
+Xcla1 h1g0b h1g1b h1g2b h1g3b h1g2 h1t0b h1t1b h1t2b h1t3b h1t2 cinbh h1c1 h1c2 h1c3 c4h h1c1b h1c2b h1c3b vdd 0 cla_block
+Xsum1 h1p0 h1p1 h1p2 h1p3 h1p0b h1p1b h1p2b h1p3b cinbh h1c1 h1c2 h1c3 h1c1b h1c2b h1c3b s4 s5 s6 s7 vdd 0 sum_block
+Xfa0 da0 clk a0 a0b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb0 db0 clk b0 b0b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfa1 da1 clk a1 a1b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb1 db1 clk b1 b1b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfa2 da2 clk a2 a2b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb2 db2 clk b2 b2b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfa3 da3 clk a3 a3b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb3 db3 clk b3 b3b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfa4 da4 clk a4 a4b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb4 db4 clk b4 b4b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfa5 da5 clk a5 a5b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb5 db5 clk b5 b5b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfa6 da6 clk a6 a6b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb6 db6 clk b6 b6b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfa7 da7 clk a7 a7b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xfb7 db7 clk b7 b7b vdd 0 tspc o1n=16 o1p=28 o2n=4 o2p=7
+Xc0din dc0 dc0n vdd 0 inv n=4 p=7
+Xfc0 dc0n clk c0n vdd 0 tspc_q o1n=16 o1p=28
+Xc0dinh dc0h dc0nh vdd 0 inv n=4 p=7
+Xfc0h dc0nh clk c0qh vdd 0 tspc_q o1n=16 o1p=28
+Xmdin dmode dmodeb vdd 0 inv n=4 p=7
+Xfmd dmodeb clk modeb vdd 0 tspc_q o1n=8 o1p=14
+Xfs0 s0 clk qs0 vdd 0 tspc_q o1n=8 o1p=14
+XLq0 qs0 ql0 vdd 0 inv n=10 p=20
+Xfs1 s1 clk qs1 vdd 0 tspc_q o1n=8 o1p=14
+XLq1 qs1 ql1 vdd 0 inv n=10 p=20
+Xfs2 s2 clk qs2 vdd 0 tspc_q o1n=8 o1p=14
+XLq2 qs2 ql2 vdd 0 inv n=10 p=20
+Xfs3 s3 clk qs3 vdd 0 tspc_q o1n=8 o1p=14
+XLq3 qs3 ql3 vdd 0 inv n=10 p=20
+Xfs4 s4 clk qs4 vdd 0 tspc_q o1n=8 o1p=14
+XLq4 qs4 ql4 vdd 0 inv n=10 p=20
+Xfs5 s5 clk qs5 vdd 0 tspc_q o1n=8 o1p=14
+XLq5 qs5 ql5 vdd 0 inv n=10 p=20
+Xfs6 s6 clk qs6 vdd 0 tspc_q o1n=8 o1p=14
+XLq6 qs6 ql6 vdd 0 inv n=10 p=20
+Xfs7 s7 clk qs7 vdd 0 tspc_q o1n=8 o1p=14
+XLq7 qs7 ql7 vdd 0 inv n=10 p=20
+Xfcl c4l clk qcl vdd 0 tspc_q o1n=8 o1p=14
+Xfch c4h clk qch vdd 0 tspc_q o1n=8 o1p=14
+.ends simd_top

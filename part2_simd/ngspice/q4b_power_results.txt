@@ -1,0 +1,11 @@
+Part II Q4(b) power (W) and Q4(c) EDP
+baseline, schematic: P_avg = 0.00279798 W, clock C V^2 f = 0.000761184 W
+SIMD mode 0, schematic: P_avg = 0.00280043 W, clock C V^2 f = 0.000785645 W
+SIMD mode 1, schematic: P_avg = 0.00277387 W, clock C V^2 f = 0.00078742 W
+schematic: power penalty mode 0 = 0.0875632 %
+schematic: EDP baseline = 4.8512E-22 J s, SIMD mode 0 = 5.07999E-22 J s (4.71601 %)
+baseline, post-layout (extracted): P_avg = 0.00293371 W, clock C V^2 f = 0.000828974 W
+SIMD mode 0, post-layout (extracted): P_avg = 0.00293613 W, clock C V^2 f = 0.000854462 W
+SIMD mode 1, post-layout (extracted): P_avg = 0.00289381 W, clock C V^2 f = 0.000856103 W
+post-layout (extracted): power penalty mode 0 = 0.0824894 %
+post-layout (extracted): EDP baseline = 7.40026E-22 J s, SIMD mode 0 = 7.78327E-22 J s (5.17568 %)

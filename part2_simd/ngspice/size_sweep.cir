@@ -1,0 +1,12 @@
+* carry-gate size sweep (schematic): SIMD NAND2 and baseline inverter, worst c0n -> s7 edge
+* runs size_sweep_nand2.cir, size_sweep_inv.cir (each also runs alone) and writes size_sweep_results.txt
+* run: ngspice -b size_sweep.cir
+.control
+echo "Part II carry-gate size sweep, schematic, q4a bench: c0n -> s7 (s)" > size_sweep_results.txt
+source size_sweep_nand2.cir
+remcirc
+source size_sweep_inv.cir
+remcirc
+shell cat size_sweep_results.txt
+.endc
+.end

@@ -1,0 +1,40 @@
+* p2 q4b / q4c: power over 10 cycles, same random inputs for base, mode 0, mode 1
+* T = 960 ps (schematic), 1066 ps (post-layout); edp = p x t_pd(a)^2 with the q4a delays
+* runs q4b_power_base_sch.cir, q4b_power_simd0_sch.cir, q4b_power_simd1_sch.cir, q4b_power_base_pex.cir, q4b_power_simd0_pex.cir, q4b_power_simd1_pex.cir
+* (each also runs alone) and writes q4b_power_results.txt
+* run: ngspice -b q4b_power.cir
+.control
+echo "Part II Q4(b) power (W) and Q4(c) EDP" > q4b_power_results.txt
+source q4b_power_base_sch.cir
+remcirc
+source q4b_power_simd0_sch.cir
+remcirc
+source q4b_power_simd1_sch.cir
+remcirc
+let ppen_sch = 100 * ($p_simd0_sch - $p_base_sch) / $p_base_sch
+let edp_b_sch = $p_base_sch * 4.16392e-10 * 4.16392e-10
+let edp_s_sch = $p_simd0_sch * 4.25911e-10 * 4.25911e-10
+let edpp_sch = 100 * (edp_s_sch - edp_b_sch) / edp_b_sch
+source q4b_power_base_pex.cir
+remcirc
+source q4b_power_simd0_pex.cir
+remcirc
+source q4b_power_simd1_pex.cir
+remcirc
+let ppen_pex = 100 * ($p_simd0_pex - $p_base_pex) / $p_base_pex
+let edp_b_pex = $p_base_pex * 5.02244e-10 * 5.02244e-10
+let edp_s_pex = $p_simd0_pex * 5.14865e-10 * 5.14865e-10
+let edpp_pex = 100 * (edp_s_pex - edp_b_pex) / edp_b_pex
+echo "baseline, schematic: P_avg = $p_base_sch W, clock C V^2 f = $pck_base_sch W" >> q4b_power_results.txt
+echo "SIMD mode 0, schematic: P_avg = $p_simd0_sch W, clock C V^2 f = $pck_simd0_sch W" >> q4b_power_results.txt
+echo "SIMD mode 1, schematic: P_avg = $p_simd1_sch W, clock C V^2 f = $pck_simd1_sch W" >> q4b_power_results.txt
+echo "schematic: power penalty mode 0 = $&ppen_sch %" >> q4b_power_results.txt
+echo "schematic: EDP baseline = $&edp_b_sch J s, SIMD mode 0 = $&edp_s_sch J s ($&edpp_sch %)" >> q4b_power_results.txt
+echo "baseline, post-layout (extracted): P_avg = $p_base_pex W, clock C V^2 f = $pck_base_pex W" >> q4b_power_results.txt
+echo "SIMD mode 0, post-layout (extracted): P_avg = $p_simd0_pex W, clock C V^2 f = $pck_simd0_pex W" >> q4b_power_results.txt
+echo "SIMD mode 1, post-layout (extracted): P_avg = $p_simd1_pex W, clock C V^2 f = $pck_simd1_pex W" >> q4b_power_results.txt
+echo "post-layout (extracted): power penalty mode 0 = $&ppen_pex %" >> q4b_power_results.txt
+echo "post-layout (extracted): EDP baseline = $&edp_b_pex J s, SIMD mode 0 = $&edp_s_pex J s ($&edpp_pex %)" >> q4b_power_results.txt
+shell cat q4b_power_results.txt
+.endc
+.end

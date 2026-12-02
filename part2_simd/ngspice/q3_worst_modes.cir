@@ -1,0 +1,64 @@
+* p2 q3: worst t_pd for base, simd mode 0, simd mode 1 (schematic and post-layout)
+* each adder gets its own worst transition (old vector x3, new vector x3), T = 2 ns
+* delay = switching flop Q -> output, last crossings
+* runs q3_worst_modes_base_sch.cir, q3_worst_modes_simd0_sch.cir, q3_worst_modes_simd1_sch.cir, q3_worst_modes_base_pex.cir, q3_worst_modes_simd0_pex.cir, q3_worst_modes_simd1_pex.cir
+* (each also runs alone) and writes q3_worst_modes_results.txt
+* run: ngspice -b q3_worst_modes.cir
+.control
+source q3_worst_modes_base_sch.cir
+remcirc
+source q3_worst_modes_simd0_sch.cir
+remcirc
+source q3_worst_modes_simd1_sch.cir
+remcirc
+source q3_worst_modes_base_pex.cir
+remcirc
+source q3_worst_modes_simd0_pex.cir
+remcirc
+source q3_worst_modes_simd1_pex.cir
+remcirc
+echo "Part II Q3, worst-case t_pd per mode (s), raw .meas below each" > q3_worst_modes_results.txt
+echo "baseline, schematic: worst t_pd = $worst_base_sch s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)" >> q3_worst_modes_results.txt
+echo "  w_a0_s5_base_sch = $w_a0_s5_base_sch" >> q3_worst_modes_results.txt
+echo "  w_a1_s5_base_sch = $w_a1_s5_base_sch" >> q3_worst_modes_results.txt
+echo "  w_a5_s5_base_sch = $w_a5_s5_base_sch" >> q3_worst_modes_results.txt
+echo "  w_b0_s5_base_sch = $w_b0_s5_base_sch" >> q3_worst_modes_results.txt
+echo "  w_b3_s5_base_sch = $w_b3_s5_base_sch" >> q3_worst_modes_results.txt
+echo "  w_b5_s5_base_sch = $w_b5_s5_base_sch" >> q3_worst_modes_results.txt
+echo "SIMD mode 0, schematic: worst t_pd = $worst_simd0_sch s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)" >> q3_worst_modes_results.txt
+echo "  w_a0_s5_simd0_sch = $w_a0_s5_simd0_sch" >> q3_worst_modes_results.txt
+echo "  w_a1_s5_simd0_sch = $w_a1_s5_simd0_sch" >> q3_worst_modes_results.txt
+echo "  w_a5_s5_simd0_sch = $w_a5_s5_simd0_sch" >> q3_worst_modes_results.txt
+echo "  w_b0_s5_simd0_sch = $w_b0_s5_simd0_sch" >> q3_worst_modes_results.txt
+echo "  w_b3_s5_simd0_sch = $w_b3_s5_simd0_sch" >> q3_worst_modes_results.txt
+echo "  w_b5_s5_simd0_sch = $w_b5_s5_simd0_sch" >> q3_worst_modes_results.txt
+echo "SIMD mode 1, schematic: worst t_pd = $worst_simd1_sch s (A=95 B=A1 c0=0 mode=1 -> A=85 B=83 c0=0 mode=1, output s3)" >> q3_worst_modes_results.txt
+echo "  w_a4_s3_simd1_sch = $w_a4_s3_simd1_sch" >> q3_worst_modes_results.txt
+echo "  w_b1_s3_simd1_sch = $w_b1_s3_simd1_sch" >> q3_worst_modes_results.txt
+echo "  w_b5_s3_simd1_sch = $w_b5_s3_simd1_sch" >> q3_worst_modes_results.txt
+echo "baseline, post-layout (extracted): worst t_pd = $worst_base_pex s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)" >> q3_worst_modes_results.txt
+echo "  w_a0_s5_base_pex = $w_a0_s5_base_pex" >> q3_worst_modes_results.txt
+echo "  w_a1_s5_base_pex = $w_a1_s5_base_pex" >> q3_worst_modes_results.txt
+echo "  w_a5_s5_base_pex = $w_a5_s5_base_pex" >> q3_worst_modes_results.txt
+echo "  w_b0_s5_base_pex = $w_b0_s5_base_pex" >> q3_worst_modes_results.txt
+echo "  w_b3_s5_base_pex = $w_b3_s5_base_pex" >> q3_worst_modes_results.txt
+echo "  w_b5_s5_base_pex = $w_b5_s5_base_pex" >> q3_worst_modes_results.txt
+echo "SIMD mode 0, post-layout (extracted): worst t_pd = $worst_simd0_pex s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)" >> q3_worst_modes_results.txt
+echo "  w_a0_s5_simd0_pex = $w_a0_s5_simd0_pex" >> q3_worst_modes_results.txt
+echo "  w_a1_s5_simd0_pex = $w_a1_s5_simd0_pex" >> q3_worst_modes_results.txt
+echo "  w_a5_s5_simd0_pex = $w_a5_s5_simd0_pex" >> q3_worst_modes_results.txt
+echo "  w_b0_s5_simd0_pex = $w_b0_s5_simd0_pex" >> q3_worst_modes_results.txt
+echo "  w_b3_s5_simd0_pex = $w_b3_s5_simd0_pex" >> q3_worst_modes_results.txt
+echo "  w_b5_s5_simd0_pex = $w_b5_s5_simd0_pex" >> q3_worst_modes_results.txt
+echo "SIMD mode 1, post-layout (extracted): worst t_pd = $worst_simd1_pex s (A=DB B=C6 c0=1 mode=1 -> A=7C B=C1 c0=1 mode=1, output s3)" >> q3_worst_modes_results.txt
+echo "  w_a0_s3_simd1_pex = $w_a0_s3_simd1_pex" >> q3_worst_modes_results.txt
+echo "  w_a1_s3_simd1_pex = $w_a1_s3_simd1_pex" >> q3_worst_modes_results.txt
+echo "  w_a2_s3_simd1_pex = $w_a2_s3_simd1_pex" >> q3_worst_modes_results.txt
+echo "  w_a5_s3_simd1_pex = $w_a5_s3_simd1_pex" >> q3_worst_modes_results.txt
+echo "  w_a7_s3_simd1_pex = $w_a7_s3_simd1_pex" >> q3_worst_modes_results.txt
+echo "  w_b0_s3_simd1_pex = $w_b0_s3_simd1_pex" >> q3_worst_modes_results.txt
+echo "  w_b1_s3_simd1_pex = $w_b1_s3_simd1_pex" >> q3_worst_modes_results.txt
+echo "  w_b2_s3_simd1_pex = $w_b2_s3_simd1_pex" >> q3_worst_modes_results.txt
+shell cat q3_worst_modes_results.txt
+.endc
+.end

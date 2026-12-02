@@ -1,0 +1,88 @@
+* p2 q4a: delay penalty, a=ff b=00, cin0 toggles, c0n -> s7 (T = 2 ns)
+* r2 / f2 = second cin0 rise / fall; mode 1: s7, c4h, cinbh stay put (none = no crossing)
+* runs q4a_delay_base_sch.cir, q4a_delay_simd0_sch.cir, q4a_delay_simd1_sch.cir, q4a_delay_base_pex.cir, q4a_delay_simd0_pex.cir, q4a_delay_simd1_pex.cir
+* (each also runs alone) and writes q4a_delay_results.txt
+* run: ngspice -b q4a_delay.cir
+.control
+source q4a_delay_base_sch.cir
+remcirc
+source q4a_delay_simd0_sch.cir
+remcirc
+source q4a_delay_simd1_sch.cir
+remcirc
+source q4a_delay_base_pex.cir
+remcirc
+source q4a_delay_simd0_pex.cir
+remcirc
+source q4a_delay_simd1_pex.cir
+remcirc
+let dpen_sch = $dr2_s7_simd0_sch - $dr2_s7_base_sch
+let dpen_pex = $dr2_s7_simd0_pex - $dr2_s7_base_pex
+let ppen_sch = 100 * dpen_sch / $dr2_s7_base_sch
+let ppen_pex = 100 * dpen_pex / $dr2_s7_base_pex
+echo "Part II Q4(a), raw .meas (s); none = no crossing" > q4a_delay_results.txt
+echo "dr2_s7_base_sch = $dr2_s7_base_sch" >> q4a_delay_results.txt
+echo "dr2_cinbh_base_sch = $dr2_cinbh_base_sch" >> q4a_delay_results.txt
+echo "dr2_c4h_base_sch = $dr2_c4h_base_sch" >> q4a_delay_results.txt
+echo "dr2_s3_base_sch = $dr2_s3_base_sch" >> q4a_delay_results.txt
+echo "ur2_s7_base_sch = $ur2_s7_base_sch" >> q4a_delay_results.txt
+echo "df2_s7_base_sch = $df2_s7_base_sch" >> q4a_delay_results.txt
+echo "df2_cinbh_base_sch = $df2_cinbh_base_sch" >> q4a_delay_results.txt
+echo "df2_c4h_base_sch = $df2_c4h_base_sch" >> q4a_delay_results.txt
+echo "df2_s3_base_sch = $df2_s3_base_sch" >> q4a_delay_results.txt
+echo "uf2_s7_base_sch = $uf2_s7_base_sch" >> q4a_delay_results.txt
+echo "dr2_s7_simd0_sch = $dr2_s7_simd0_sch" >> q4a_delay_results.txt
+echo "dr2_cinbh_simd0_sch = $dr2_cinbh_simd0_sch" >> q4a_delay_results.txt
+echo "dr2_c4h_simd0_sch = $dr2_c4h_simd0_sch" >> q4a_delay_results.txt
+echo "dr2_s3_simd0_sch = $dr2_s3_simd0_sch" >> q4a_delay_results.txt
+echo "ur2_s7_simd0_sch = $ur2_s7_simd0_sch" >> q4a_delay_results.txt
+echo "df2_s7_simd0_sch = $df2_s7_simd0_sch" >> q4a_delay_results.txt
+echo "df2_cinbh_simd0_sch = $df2_cinbh_simd0_sch" >> q4a_delay_results.txt
+echo "df2_c4h_simd0_sch = $df2_c4h_simd0_sch" >> q4a_delay_results.txt
+echo "df2_s3_simd0_sch = $df2_s3_simd0_sch" >> q4a_delay_results.txt
+echo "uf2_s7_simd0_sch = $uf2_s7_simd0_sch" >> q4a_delay_results.txt
+echo "dr2_s7_simd1_sch = $dr2_s7_simd1_sch" >> q4a_delay_results.txt
+echo "dr2_cinbh_simd1_sch = $dr2_cinbh_simd1_sch" >> q4a_delay_results.txt
+echo "dr2_c4h_simd1_sch = $dr2_c4h_simd1_sch" >> q4a_delay_results.txt
+echo "dr2_s3_simd1_sch = $dr2_s3_simd1_sch" >> q4a_delay_results.txt
+echo "ur2_s7_simd1_sch = $ur2_s7_simd1_sch" >> q4a_delay_results.txt
+echo "df2_s7_simd1_sch = $df2_s7_simd1_sch" >> q4a_delay_results.txt
+echo "df2_cinbh_simd1_sch = $df2_cinbh_simd1_sch" >> q4a_delay_results.txt
+echo "df2_c4h_simd1_sch = $df2_c4h_simd1_sch" >> q4a_delay_results.txt
+echo "df2_s3_simd1_sch = $df2_s3_simd1_sch" >> q4a_delay_results.txt
+echo "uf2_s7_simd1_sch = $uf2_s7_simd1_sch" >> q4a_delay_results.txt
+echo "dr2_s7_base_pex = $dr2_s7_base_pex" >> q4a_delay_results.txt
+echo "dr2_cinbh_base_pex = $dr2_cinbh_base_pex" >> q4a_delay_results.txt
+echo "dr2_c4h_base_pex = $dr2_c4h_base_pex" >> q4a_delay_results.txt
+echo "dr2_s3_base_pex = $dr2_s3_base_pex" >> q4a_delay_results.txt
+echo "ur2_s7_base_pex = $ur2_s7_base_pex" >> q4a_delay_results.txt
+echo "df2_s7_base_pex = $df2_s7_base_pex" >> q4a_delay_results.txt
+echo "df2_cinbh_base_pex = $df2_cinbh_base_pex" >> q4a_delay_results.txt
+echo "df2_c4h_base_pex = $df2_c4h_base_pex" >> q4a_delay_results.txt
+echo "df2_s3_base_pex = $df2_s3_base_pex" >> q4a_delay_results.txt
+echo "uf2_s7_base_pex = $uf2_s7_base_pex" >> q4a_delay_results.txt
+echo "dr2_s7_simd0_pex = $dr2_s7_simd0_pex" >> q4a_delay_results.txt
+echo "dr2_cinbh_simd0_pex = $dr2_cinbh_simd0_pex" >> q4a_delay_results.txt
+echo "dr2_c4h_simd0_pex = $dr2_c4h_simd0_pex" >> q4a_delay_results.txt
+echo "dr2_s3_simd0_pex = $dr2_s3_simd0_pex" >> q4a_delay_results.txt
+echo "ur2_s7_simd0_pex = $ur2_s7_simd0_pex" >> q4a_delay_results.txt
+echo "df2_s7_simd0_pex = $df2_s7_simd0_pex" >> q4a_delay_results.txt
+echo "df2_cinbh_simd0_pex = $df2_cinbh_simd0_pex" >> q4a_delay_results.txt
+echo "df2_c4h_simd0_pex = $df2_c4h_simd0_pex" >> q4a_delay_results.txt
+echo "df2_s3_simd0_pex = $df2_s3_simd0_pex" >> q4a_delay_results.txt
+echo "uf2_s7_simd0_pex = $uf2_s7_simd0_pex" >> q4a_delay_results.txt
+echo "dr2_s7_simd1_pex = $dr2_s7_simd1_pex" >> q4a_delay_results.txt
+echo "dr2_cinbh_simd1_pex = $dr2_cinbh_simd1_pex" >> q4a_delay_results.txt
+echo "dr2_c4h_simd1_pex = $dr2_c4h_simd1_pex" >> q4a_delay_results.txt
+echo "dr2_s3_simd1_pex = $dr2_s3_simd1_pex" >> q4a_delay_results.txt
+echo "ur2_s7_simd1_pex = $ur2_s7_simd1_pex" >> q4a_delay_results.txt
+echo "df2_s7_simd1_pex = $df2_s7_simd1_pex" >> q4a_delay_results.txt
+echo "df2_cinbh_simd1_pex = $df2_cinbh_simd1_pex" >> q4a_delay_results.txt
+echo "df2_c4h_simd1_pex = $df2_c4h_simd1_pex" >> q4a_delay_results.txt
+echo "df2_s3_simd1_pex = $df2_s3_simd1_pex" >> q4a_delay_results.txt
+echo "uf2_s7_simd1_pex = $uf2_s7_simd1_pex" >> q4a_delay_results.txt
+echo "delta t_pd schematic   = $&dpen_sch s ($&ppen_sch %)" >> q4a_delay_results.txt
+echo "delta t_pd post-layout = $&dpen_pex s ($&ppen_pex %)" >> q4a_delay_results.txt
+shell cat q4a_delay_results.txt
+.endc
+.end

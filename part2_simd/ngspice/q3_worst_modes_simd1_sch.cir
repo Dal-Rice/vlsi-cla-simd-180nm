@@ -1,0 +1,60 @@
+* p2 q3: worst t_pd for base, simd mode 0, simd mode 1: simd mode 1, schematic: A=95 B=A1 c0=0 mode=1 -> A=85 B=83 c0=0 mode=1, output s3
+* each adder gets its own worst transition (old vector x3, new vector x3), T = 2 ns
+* delay = switching flop Q -> output, last crossings
+* run: ngspice -b q3_worst_modes_simd1_sch.cir   (or all parts: ngspice -b q3_worst_modes.cir)
+.include simd_top.cir
+.options temp=27
+Xsimd1 da0 da1 da2 da3 da4 da5 da6 da7 db0 db1 db2 db3 db4 db5 db6 db7 dc0 0 dmode clk a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0n c4l cinbh c4h s0 s1 s2 s3 s4 s5 s6 s7 qs0 qs1 qs2 qs3 qs4 qs5 qs6 qs7 qcl qch modeb vdd simd_top
+Vdd vdd 0 1.8
+Vck clk 0 PULSE(0 1.8 1n 50p 50p 9.5e-10 2e-09)
+Vdmode dmode 0 1.8
+Vda0 da0 0 PWL(0 1.8)
+Vdb0 db0 0 PWL(0 1.8)
+Vda1 da1 0 PWL(0 0)
+Vdb1 db1 0 PWL(0 0 6e-09 0 6.05e-09 1.8)
+Vda2 da2 0 PWL(0 1.8)
+Vdb2 db2 0 PWL(0 0)
+Vda3 da3 0 PWL(0 0)
+Vdb3 db3 0 PWL(0 0)
+Vda4 da4 0 PWL(0 1.8 6e-09 1.8 6.05e-09 0)
+Vdb4 db4 0 PWL(0 0)
+Vda5 da5 0 PWL(0 0)
+Vdb5 db5 0 PWL(0 1.8 6e-09 1.8 6.05e-09 0)
+Vda6 da6 0 PWL(0 0)
+Vdb6 db6 0 PWL(0 0)
+Vda7 da7 0 PWL(0 1.8)
+Vdb7 db7 0 PWL(0 1.8)
+Vdc0 dc0 0 PWL(0 0)
+.control
+tran 5p 1.5e-08
+let w_a4_s3_simd1_sch = -1
+let w_b1_s3_simd1_sch = -1
+let w_b5_s3_simd1_sch = -1
+meas tran w_a4_s3_simd1_sch TRIG v(a4) VAL=0.9 CROSS=LAST TARG v(s3) VAL=0.9 CROSS=LAST
+meas tran w_b1_s3_simd1_sch TRIG v(b1) VAL=0.9 CROSS=LAST TARG v(s3) VAL=0.9 CROSS=LAST
+meas tran w_b5_s3_simd1_sch TRIG v(b5) VAL=0.9 CROSS=LAST TARG v(s3) VAL=0.9 CROSS=LAST
+compose wk values $&w_a4_s3_simd1_sch $&w_b1_s3_simd1_sch $&w_b5_s3_simd1_sch
+let worst_simd1_sch = vecmax(wk)
+if w_a4_s3_simd1_sch < 0
+  set w_a4_s3_simd1_sch = none
+else
+  set w_a4_s3_simd1_sch = "$&w_a4_s3_simd1_sch"
+end
+if w_b1_s3_simd1_sch < 0
+  set w_b1_s3_simd1_sch = none
+else
+  set w_b1_s3_simd1_sch = "$&w_b1_s3_simd1_sch"
+end
+if w_b5_s3_simd1_sch < 0
+  set w_b5_s3_simd1_sch = none
+else
+  set w_b5_s3_simd1_sch = "$&w_b5_s3_simd1_sch"
+end
+if worst_simd1_sch < 0
+  set worst_simd1_sch = none
+else
+  set worst_simd1_sch = "$&worst_simd1_sch"
+end
+destroy all
+.endc
+.end

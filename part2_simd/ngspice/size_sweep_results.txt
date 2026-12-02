@@ -1,0 +1,14 @@
+Part II carry-gate size sweep, schematic, q4a bench: c0n -> s7 (s)
+nand2 m=1: c0n -> s7 rise 4.81332E-10 fall 5.10572E-10, worst 5.10572E-10
+nand2 m=2: c0n -> s7 rise 4.28189E-10 fall 4.35035E-10, worst 4.35035E-10
+nand2 m=3: c0n -> s7 rise 4.25911E-10 fall 4.22494E-10, worst 4.25911E-10
+nand2 m=4: c0n -> s7 rise 4.32672E-10 fall 4.2388E-10, worst 4.32672E-10
+nand2 m=5: c0n -> s7 rise 4.44279E-10 fall 4.31644E-10, worst 4.44279E-10
+nand2 best: m=3 (4.25911E-10 s)
+inv 4/7: c0n -> s7 rise 5.05859E-10 fall 4.89331E-10, worst 5.05859E-10
+inv 8/14: c0n -> s7 rise 4.32718E-10 fall 4.071E-10, worst 4.32718E-10
+inv 11/19: c0n -> s7 rise 4.16733E-10 fall 3.86227E-10, worst 4.16733E-10
+inv 16/28: c0n -> s7 rise 4.16392E-10 fall 3.78383E-10, worst 4.16392E-10
+inv 22/38: c0n -> s7 rise 4.25368E-10 fall 3.83113E-10, worst 4.25368E-10
+inv 29/50: c0n -> s7 rise 4.42886E-10 fall 3.94517E-10, worst 4.42886E-10
+inv best: 16/28 (4.16392E-10 s)

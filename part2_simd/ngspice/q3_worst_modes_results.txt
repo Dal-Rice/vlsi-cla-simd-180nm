@@ -1,0 +1,42 @@
+Part II Q3, worst-case t_pd per mode (s), raw .meas below each
+baseline, schematic: worst t_pd = 7.44796E-10 s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)
+  w_a0_s5_base_sch = 7.44796E-10
+  w_a1_s5_base_sch = 7.41916E-10
+  w_a5_s5_base_sch = 7.17237E-10
+  w_b0_s5_base_sch = 7.15993E-10
+  w_b3_s5_base_sch = 7.40923E-10
+  w_b5_s5_base_sch = 7.1058E-10
+SIMD mode 0, schematic: worst t_pd = 7.59819E-10 s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)
+  w_a0_s5_simd0_sch = 7.59819E-10
+  w_a1_s5_simd0_sch = 7.56932E-10
+  w_a5_s5_simd0_sch = 7.3224E-10
+  w_b0_s5_simd0_sch = 7.30915E-10
+  w_b3_s5_simd0_sch = 7.55944E-10
+  w_b5_s5_simd0_sch = 7.25582E-10
+SIMD mode 1, schematic: worst t_pd = 5.07289E-10 s (A=95 B=A1 c0=0 mode=1 -> A=85 B=83 c0=0 mode=1, output s3)
+  w_a4_s3_simd1_sch = 4.82717E-10
+  w_b1_s3_simd1_sch = 5.07289E-10
+  w_b5_s3_simd1_sch = 4.80131E-10
+baseline, post-layout (extracted): worst t_pd = 8.4076E-10 s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)
+  w_a0_s5_base_pex = 8.4076E-10
+  w_a1_s5_base_pex = 8.38245E-10
+  w_a5_s5_base_pex = 8.14205E-10
+  w_b0_s5_base_pex = 8.12351E-10
+  w_b3_s5_base_pex = 8.39441E-10
+  w_b5_s5_base_pex = 8.09475E-10
+SIMD mode 0, post-layout (extracted): worst t_pd = 8.59893E-10 s (A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5)
+  w_a0_s5_simd0_pex = 8.59893E-10
+  w_a1_s5_simd0_pex = 8.57379E-10
+  w_a5_s5_simd0_pex = 8.33339E-10
+  w_b0_s5_simd0_pex = 8.31485E-10
+  w_b3_s5_simd0_pex = 8.58574E-10
+  w_b5_s5_simd0_pex = 8.28609E-10
+SIMD mode 1, post-layout (extracted): worst t_pd = 5.87821E-10 s (A=DB B=C6 c0=1 mode=1 -> A=7C B=C1 c0=1 mode=1, output s3)
+  w_a0_s3_simd1_pex = 5.60045E-10
+  w_a1_s3_simd1_pex = 5.61445E-10
+  w_a2_s3_simd1_pex = 5.87821E-10
+  w_a5_s3_simd1_pex = 5.86704E-10
+  w_a7_s3_simd1_pex = 5.5873E-10
+  w_b0_s3_simd1_pex = 5.74697E-10
+  w_b1_s3_simd1_pex = 5.56512E-10
+  w_b2_s3_simd1_pex = 5.5978E-10

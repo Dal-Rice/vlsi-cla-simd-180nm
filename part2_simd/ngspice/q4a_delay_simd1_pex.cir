@@ -1,0 +1,101 @@
+* p2 q4a: delay penalty, a=ff b=00, cin0 toggles, c0n -> s7 (T = 2 ns): simd mode 1, post-layout
+* r2 / f2 = second cin0 rise / fall; mode 1: s7, c4h, cinbh stay put (none = no crossing)
+* run: ngspice -b q4a_delay_simd1_pex.cir   (or all parts: ngspice -b q4a_delay.cir)
+.include simd_top_pex.spice
+.options temp=27
+Xsimd1 da0 da1 da2 da3 da4 da5 da6 da7 db0 db1 db2 db3 db4 db5 db6 db7 dc0 0 dmode clk a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0n c4l cinbh c4h s0 s1 s2 s3 s4 s5 s6 s7 qs0 qs1 qs2 qs3 qs4 qs5 qs6 qs7 qcl qch modeb vdd 0 simd_top_pex
+Vdd vdd 0 1.8
+Vck clk 0 PULSE(0 1.8 1n 50p 50p 9.5e-10 2e-09)
+Vdmode dmode 0 1.8
+Vda0 da0 0 PWL(0 1.8)
+Vdb0 db0 0 PWL(0 0)
+Vda1 da1 0 PWL(0 1.8)
+Vdb1 db1 0 PWL(0 0)
+Vda2 da2 0 PWL(0 1.8)
+Vdb2 db2 0 PWL(0 0)
+Vda3 da3 0 PWL(0 1.8)
+Vdb3 db3 0 PWL(0 0)
+Vda4 da4 0 PWL(0 1.8)
+Vdb4 db4 0 PWL(0 0)
+Vda5 da5 0 PWL(0 1.8)
+Vdb5 db5 0 PWL(0 0)
+Vda6 da6 0 PWL(0 1.8)
+Vdb6 db6 0 PWL(0 0)
+Vda7 da7 0 PWL(0 1.8)
+Vdb7 db7 0 PWL(0 0)
+Vdc0 dc0 0 PWL(0 0 4e-09 0 4.05e-09 1.8 6e-09 1.8 6.05e-09 0 8e-09 0 8.05e-09 1.8 1e-08 1.8 1.005e-08 0)
+.control
+tran 5p 1.7e-08
+let dr2_s7_simd1_pex = -1
+let dr2_cinbh_simd1_pex = -1
+let dr2_c4h_simd1_pex = -1
+let dr2_s3_simd1_pex = -1
+let ur2_s7_simd1_pex = -1
+let df2_s7_simd1_pex = -1
+let df2_cinbh_simd1_pex = -1
+let df2_c4h_simd1_pex = -1
+let df2_s3_simd1_pex = -1
+let uf2_s7_simd1_pex = -1
+meas tran dr2_s7_simd1_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s7) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran dr2_cinbh_simd1_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(cinbh) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran dr2_c4h_simd1_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(c4h) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran dr2_s3_simd1_pex TRIG v(c0n) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s3) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran ur2_s7_simd1_pex TRIG v(cinbh) VAL=0.9 TD=8.9000e-09 CROSS=1 TARG v(s7) VAL=0.9 TD=8.9000e-09 CROSS=1
+meas tran df2_s7_simd1_pex TRIG v(c0n) VAL=0.9 TD=1.0900e-08 CROSS=1 TARG v(s7) VAL=0.9 TD=1.0900e-08 CROSS=1
+meas tran df2_cinbh_simd1_pex TRIG v(c0n) VAL=0.9 TD=1.0900e-08 CROSS=1 TARG v(cinbh) VAL=0.9 TD=1.0900e-08 CROSS=1
+meas tran df2_c4h_simd1_pex TRIG v(c0n) VAL=0.9 TD=1.0900e-08 CROSS=1 TARG v(c4h) VAL=0.9 TD=1.0900e-08 CROSS=1
+meas tran df2_s3_simd1_pex TRIG v(c0n) VAL=0.9 TD=1.0900e-08 CROSS=1 TARG v(s3) VAL=0.9 TD=1.0900e-08 CROSS=1
+meas tran uf2_s7_simd1_pex TRIG v(cinbh) VAL=0.9 TD=1.0900e-08 CROSS=1 TARG v(s7) VAL=0.9 TD=1.0900e-08 CROSS=1
+if dr2_s7_simd1_pex < 0
+  set dr2_s7_simd1_pex = none
+else
+  set dr2_s7_simd1_pex = "$&dr2_s7_simd1_pex"
+end
+if dr2_cinbh_simd1_pex < 0
+  set dr2_cinbh_simd1_pex = none
+else
+  set dr2_cinbh_simd1_pex = "$&dr2_cinbh_simd1_pex"
+end
+if dr2_c4h_simd1_pex < 0
+  set dr2_c4h_simd1_pex = none
+else
+  set dr2_c4h_simd1_pex = "$&dr2_c4h_simd1_pex"
+end
+if dr2_s3_simd1_pex < 0
+  set dr2_s3_simd1_pex = none
+else
+  set dr2_s3_simd1_pex = "$&dr2_s3_simd1_pex"
+end
+if ur2_s7_simd1_pex < 0
+  set ur2_s7_simd1_pex = none
+else
+  set ur2_s7_simd1_pex = "$&ur2_s7_simd1_pex"
+end
+if df2_s7_simd1_pex < 0
+  set df2_s7_simd1_pex = none
+else
+  set df2_s7_simd1_pex = "$&df2_s7_simd1_pex"
+end
+if df2_cinbh_simd1_pex < 0
+  set df2_cinbh_simd1_pex = none
+else
+  set df2_cinbh_simd1_pex = "$&df2_cinbh_simd1_pex"
+end
+if df2_c4h_simd1_pex < 0
+  set df2_c4h_simd1_pex = none
+else
+  set df2_c4h_simd1_pex = "$&df2_c4h_simd1_pex"
+end
+if df2_s3_simd1_pex < 0
+  set df2_s3_simd1_pex = none
+else
+  set df2_s3_simd1_pex = "$&df2_s3_simd1_pex"
+end
+if uf2_s7_simd1_pex < 0
+  set uf2_s7_simd1_pex = none
+else
+  set uf2_s7_simd1_pex = "$&uf2_s7_simd1_pex"
+end
+destroy all
+.endc
+.end

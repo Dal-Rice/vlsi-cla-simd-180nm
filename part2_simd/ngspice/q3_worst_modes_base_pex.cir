@@ -1,0 +1,80 @@
+* p2 q3: worst t_pd for base, simd mode 0, simd mode 1: baseline, post-layout: A=F4 B=E5 c0=0 mode=0 -> A=D7 B=CC c0=0 mode=0, output s5
+* each adder gets its own worst transition (old vector x3, new vector x3), T = 2 ns
+* delay = switching flop Q -> output, last crossings
+* run: ngspice -b q3_worst_modes_base_pex.cir   (or all parts: ngspice -b q3_worst_modes.cir)
+.include simd_base_pex.spice
+.options temp=27
+Xbase da0 da1 da2 da3 da4 da5 da6 da7 db0 db1 db2 db3 db4 db5 db6 db7 dc0 0 clk a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0n c4l cinbh c4h s0 s1 s2 s3 s4 s5 s6 s7 qs0 qs1 qs2 qs3 qs4 qs5 qs6 qs7 qcl qch vdd 0 simd_base_pex
+Vdd vdd 0 1.8
+Vck clk 0 PULSE(0 1.8 1n 50p 50p 9.5e-10 2e-09)
+Vda0 da0 0 PWL(0 0 6e-09 0 6.05e-09 1.8)
+Vdb0 db0 0 PWL(0 1.8 6e-09 1.8 6.05e-09 0)
+Vda1 da1 0 PWL(0 0 6e-09 0 6.05e-09 1.8)
+Vdb1 db1 0 PWL(0 0)
+Vda2 da2 0 PWL(0 1.8)
+Vdb2 db2 0 PWL(0 1.8)
+Vda3 da3 0 PWL(0 0)
+Vdb3 db3 0 PWL(0 0 6e-09 0 6.05e-09 1.8)
+Vda4 da4 0 PWL(0 1.8)
+Vdb4 db4 0 PWL(0 0)
+Vda5 da5 0 PWL(0 1.8 6e-09 1.8 6.05e-09 0)
+Vdb5 db5 0 PWL(0 1.8 6e-09 1.8 6.05e-09 0)
+Vda6 da6 0 PWL(0 1.8)
+Vdb6 db6 0 PWL(0 1.8)
+Vda7 da7 0 PWL(0 1.8)
+Vdb7 db7 0 PWL(0 1.8)
+Vdc0 dc0 0 PWL(0 0)
+.control
+tran 5p 1.5e-08
+let w_a0_s5_base_pex = -1
+let w_a1_s5_base_pex = -1
+let w_a5_s5_base_pex = -1
+let w_b0_s5_base_pex = -1
+let w_b3_s5_base_pex = -1
+let w_b5_s5_base_pex = -1
+meas tran w_a0_s5_base_pex TRIG v(a0) VAL=0.9 CROSS=LAST TARG v(s5) VAL=0.9 CROSS=LAST
+meas tran w_a1_s5_base_pex TRIG v(a1) VAL=0.9 CROSS=LAST TARG v(s5) VAL=0.9 CROSS=LAST
+meas tran w_a5_s5_base_pex TRIG v(a5) VAL=0.9 CROSS=LAST TARG v(s5) VAL=0.9 CROSS=LAST
+meas tran w_b0_s5_base_pex TRIG v(b0) VAL=0.9 CROSS=LAST TARG v(s5) VAL=0.9 CROSS=LAST
+meas tran w_b3_s5_base_pex TRIG v(b3) VAL=0.9 CROSS=LAST TARG v(s5) VAL=0.9 CROSS=LAST
+meas tran w_b5_s5_base_pex TRIG v(b5) VAL=0.9 CROSS=LAST TARG v(s5) VAL=0.9 CROSS=LAST
+compose wk values $&w_a0_s5_base_pex $&w_a1_s5_base_pex $&w_a5_s5_base_pex $&w_b0_s5_base_pex $&w_b3_s5_base_pex $&w_b5_s5_base_pex
+let worst_base_pex = vecmax(wk)
+if w_a0_s5_base_pex < 0
+  set w_a0_s5_base_pex = none
+else
+  set w_a0_s5_base_pex = "$&w_a0_s5_base_pex"
+end
+if w_a1_s5_base_pex < 0
+  set w_a1_s5_base_pex = none
+else
+  set w_a1_s5_base_pex = "$&w_a1_s5_base_pex"
+end
+if w_a5_s5_base_pex < 0
+  set w_a5_s5_base_pex = none
+else
+  set w_a5_s5_base_pex = "$&w_a5_s5_base_pex"
+end
+if w_b0_s5_base_pex < 0
+  set w_b0_s5_base_pex = none
+else
+  set w_b0_s5_base_pex = "$&w_b0_s5_base_pex"
+end
+if w_b3_s5_base_pex < 0
+  set w_b3_s5_base_pex = none
+else
+  set w_b3_s5_base_pex = "$&w_b3_s5_base_pex"
+end
+if w_b5_s5_base_pex < 0
+  set w_b5_s5_base_pex = none
+else
+  set w_b5_s5_base_pex = "$&w_b5_s5_base_pex"
+end
+if worst_base_pex < 0
+  set worst_base_pex = none
+else
+  set worst_base_pex = "$&worst_base_pex"
+end
+destroy all
+.endc
+.end

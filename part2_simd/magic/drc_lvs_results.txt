@@ -1,0 +1,14 @@
+DRC simd_top_v2: 0 errors
+layout 837 devices (745 merged); reference A 749 (745)
+schematic nets matched by name: 158; by topology only (no layout label): 1
+net classes equal: True; device classes equal: True; named nets with a different neighbourhood: 0 []
+reference B (681 devices): gate-width totals over 260 (type, named gate net) pairs, differences 0 []
+total W (lambda): layout n 3096 p 4556; schematic n 3096 p 4556
+LVS simd_top_v2_flat.spice: MATCH
+DRC simd_base_v2: 0 errors
+layout 816 devices (726 merged); reference A 730 (726)
+schematic nets matched by name: 155; by topology only (no layout label): 1
+net classes equal: True; device classes equal: True; named nets with a different neighbourhood: 0 []
+reference B (666 devices): gate-width totals over 254 (type, named gate net) pairs, differences 0 []
+total W (lambda): layout n 3008 p 4472; schematic n 3008 p 4472
+LVS simd_base_v2_flat.spice: MATCH

@@ -1,0 +1,258 @@
+magic
+tech scmos
+timestamp 1796169600
+use fa_top_v2  Xlo ../../part1_cla4/magic
+timestamp 1796169600
+transform 1 0 0 0 1 0
+box -14 0 694 363
+use fa_top_v2_hi  Xhi .
+timestamp 1796169600
+transform 1 0 0 0 -1 796
+box -14 0 694 363
+use nand2x3  Xcg mag
+timestamp 1795888794
+transform -1 0 500 0 -1 423
+box -4 0 60 63
+use inv1x  Xmdin ../../part1_cla4/magic/mag
+timestamp 1794492136
+transform 1 0 500 0 -1 423
+box -4 0 20 63
+use flop_out  Xfmd ../../part1_cla4/magic/mag
+timestamp 1794646085
+transform 1 0 516 0 -1 423
+box -4 0 84 63
+<< metal1 >>
+rect 493 387 498 397
+rect 463 392 482 397
+rect 518 393 523 407
+rect -14 417 444 423
+rect 444 360 596 363
+rect 298 16 303 35
+rect 210 16 303 21
+rect 210 16 214 28
+rect 298 761 303 780
+rect 210 775 303 780
+rect 210 768 214 780
+rect -14 0 -8 796
+rect 680 54 686 742
+<< m2contact >>
+rect 493 387 498 392
+rect 463 392 468 397
+rect 467 382 472 387
+rect 510 382 515 387
+rect 518 402 523 407
+rect 589 398 594 403
+rect 298 30 303 35
+rect 209 16 214 21
+rect 298 761 303 766
+rect 209 775 214 780
+<< metal2 >>
+rect 494 388 497 400
+rect 464 393 467 415
+rect 468 371 471 386
+rect 511 383 514 406
+rect 511 403 522 406
+rect 590 399 593 415
+rect 553 374 556 389
+rect 210 17 213 29
+rect 210 767 213 779
+<< m234contact >>
+rect 493 396 498 401
+rect 467 370 472 375
+<< m3contact >>
+rect 463 411 468 416
+rect 589 411 594 416
+rect 550 374 557 379
+rect 209 25 214 30
+rect 209 766 214 771
+<< metal3 >>
+rect 464 412 593 415
+rect 556 375 566 378
+rect 210 26 213 38
+rect 210 758 213 770
+<< m4contact >>
+rect 562 374 567 379
+rect 605 344 610 349
+rect 510 325 515 330
+rect 420 500 425 505
+<< metal4 >>
+rect 563 375 609 378
+rect 606 345 609 378
+rect 511 326 514 401
+rect 493 396 514 401
+rect 468 371 471 384
+rect 420 500 433 505
+<< m5contact >>
+rect 467 380 472 385
+rect 428 500 433 505
+<< metal5 >>
+rect 468 381 471 504
+rect 428 501 471 504
+rect 210 35 213 761
+<< m345contact >>
+rect 209 34 214 39
+rect 209 757 214 762
+<< labels >>
+rlabel metal1 503 396 505 398 0 dmode
+rlabel metal2 511 384 514 386 0 dmodeb
+rlabel metal3 500 412 505 415 0 modeb
+rlabel metal4 422 502 425 504 0 cinbh
+rlabel metal1 -14 0 -8 6 0 GND
+rlabel metal1 680 54 686 60 0 VDD
+rlabel metal1 2 26 6 30 0 da0
+rlabel metal2 37 34 40 49 0 clk
+rlabel metal2 42 94 45 179 0 a0
+rlabel metal2 114 59 117 161 0 a0b
+rlabel metal1 194 24 198 28 0 dc0
+rlabel metal2 274 96 277 162 0 dc0n
+rlabel metal2 299 30 302 35 0 clk
+rlabel metal1 378 26 382 30 0 da2
+rlabel metal2 418 94 421 171 0 a2
+rlabel metal2 506 59 509 161 0 a2b
+rlabel metal1 482 26 486 30 0 da3
+rlabel metal2 571 159 574 185 0 a3
+rlabel metal2 642 51 645 161 0 a3b
+rlabel metal1 2 93 6 97 0 db0
+rlabel metal2 82 115 85 162 0 b0
+rlabel metal2 108 187 111 206 0 b0b
+rlabel metal1 106 93 110 97 0 db1
+rlabel metal2 218 139 221 162 0 b1
+rlabel metal2 245 187 248 206 0 b1b
+rlabel metal1 306 93 310 97 0 da1
+rlabel metal2 179 123 182 162 0 a1
+rlabel metal2 250 115 253 161 0 a1b
+rlabel metal1 378 93 382 97 0 db2
+rlabel metal2 474 131 477 162 0 b2
+rlabel metal2 501 187 504 206 0 b2b
+rlabel metal1 482 93 486 97 0 db3
+rlabel metal2 610 115 613 162 0 b3
+rlabel metal2 636 187 639 206 0 b3b
+rlabel metal2 60 248 63 260 0 h0g0b
+rlabel metal2 27 219 30 256 0 h0t0b
+rlabel metal2 123 131 126 171 0 h0p0b
+rlabel metal2 426 325 429 339 0 h0p0
+rlabel metal2 187 203 190 249 0 h0g1b
+rlabel metal2 3 261 6 278 0 h0t1b
+rlabel metal2 259 147 262 163 0 h0p1b
+rlabel metal2 137 325 140 339 0 h0p1
+rlabel metal2 434 291 437 333 0 c0n
+rlabel metal2 402 179 405 198 0 h0g2b
+rlabel metal2 259 249 262 261 0 h0g2
+rlabel metal2 458 160 461 175 0 h0t2b
+rlabel metal2 299 203 302 244 0 h0t2
+rlabel metal2 515 147 518 162 0 h0p2b
+rlabel metal2 178 325 181 339 0 h0p2
+rlabel metal2 483 195 486 249 0 h0g3b
+rlabel metal2 555 211 558 278 0 h0t3b
+rlabel metal2 651 147 654 162 0 h0p3b
+rlabel metal2 482 325 485 337 0 h0p3
+rlabel metal2 42 235 45 251 0 h0T10
+rlabel metal2 136 251 139 278 0 h0T10b
+rlabel metal2 98 248 101 278 0 h0c1
+rlabel metal2 106 307 109 340 0 h0c1b
+rlabel metal2 115 227 118 244 0 h0G10b
+rlabel metal2 154 235 157 294 0 h0c2
+rlabel metal2 146 267 149 337 0 h0c2b
+rlabel metal2 171 248 174 278 0 h0G10
+rlabel metal2 365 257 368 294 0 h0G20b
+rlabel metal2 384 251 387 286 0 h0T20b
+rlabel metal2 344 251 347 278 0 h0T30b
+rlabel metal2 323 227 326 245 0 h0G30b
+rlabel metal2 594 317 597 329 0 c4l
+rlabel metal2 402 235 405 251 0 h0c3
+rlabel metal2 450 299 453 320 0 h0c3b
+rlabel metal2 474 227 477 245 0 h0T32
+rlabel metal2 419 260 422 286 0 h0G32
+rlabel metal2 3 321 6 337 0 qs1
+rlabel metal1 10 330 14 334 0 ql1
+rlabel metal2 98 317 101 329 0 s1
+rlabel metal2 187 317 190 329 0 s2
+rlabel metal2 267 330 270 358 0 qs2
+rlabel metal1 274 330 278 334 0 ql2
+rlabel metal2 291 307 294 333 0 qs0
+rlabel metal1 298 330 302 334 0 ql0
+rlabel metal2 386 307 389 320 0 s0
+rlabel metal2 421 345 424 358 0 h0c0
+rlabel metal2 491 299 494 320 0 s3
+rlabel metal2 571 307 574 333 0 qs3
+rlabel metal1 578 330 582 334 0 ql3
+rlabel metal1 666 328 670 332 0 qcl
+rlabel metal1 2 766 6 770 0 da4
+rlabel metal2 37 747 40 762 0 clk
+rlabel metal2 42 617 45 702 0 a4
+rlabel metal2 114 635 117 737 0 a4b
+rlabel metal1 194 768 198 772 0 dc0h
+rlabel metal2 274 634 277 700 0 dc0nh
+rlabel metal2 299 761 302 766 0 clk
+rlabel metal1 378 766 382 770 0 da6
+rlabel metal2 418 625 421 702 0 a6
+rlabel metal2 506 635 509 737 0 a6b
+rlabel metal1 482 766 486 770 0 da7
+rlabel metal2 571 611 574 637 0 a7
+rlabel metal2 642 635 645 745 0 a7b
+rlabel metal1 2 699 6 703 0 db4
+rlabel metal2 82 634 85 681 0 b4
+rlabel metal2 108 590 111 609 0 b4b
+rlabel metal1 106 699 110 703 0 db5
+rlabel metal2 218 634 221 657 0 b5
+rlabel metal2 245 590 248 609 0 b5b
+rlabel metal1 306 699 310 703 0 da5
+rlabel metal2 179 634 182 673 0 a5
+rlabel metal2 250 635 253 681 0 a5b
+rlabel metal1 378 699 382 703 0 db6
+rlabel metal2 474 634 477 665 0 b6
+rlabel metal2 501 590 504 609 0 b6b
+rlabel metal1 482 699 486 703 0 db7
+rlabel metal2 610 634 613 681 0 b7
+rlabel metal2 636 590 639 609 0 b7b
+rlabel metal2 60 536 63 548 0 h1g0b
+rlabel metal2 27 540 30 577 0 h1t0b
+rlabel metal2 123 625 126 665 0 h1p0b
+rlabel metal2 426 457 429 471 0 h1p0
+rlabel metal2 187 547 190 593 0 h1g1b
+rlabel metal2 3 518 6 535 0 h1t1b
+rlabel metal2 259 633 262 649 0 h1p1b
+rlabel metal2 137 457 140 471 0 h1p1
+rlabel metal2 434 463 437 505 0 cinbh
+rlabel metal2 402 598 405 617 0 h1g2b
+rlabel metal2 259 535 262 547 0 h1g2
+rlabel metal2 458 621 461 636 0 h1t2b
+rlabel metal2 299 552 302 593 0 h1t2
+rlabel metal2 515 634 518 649 0 h1p2b
+rlabel metal2 178 457 181 471 0 h1p2
+rlabel metal2 483 547 486 601 0 h1g3b
+rlabel metal2 555 518 558 585 0 h1t3b
+rlabel metal2 651 634 654 649 0 h1p3b
+rlabel metal2 482 459 485 471 0 h1p3
+rlabel metal2 42 545 45 561 0 h1T10
+rlabel metal2 136 518 139 545 0 h1T10b
+rlabel metal2 98 518 101 548 0 h1c1
+rlabel metal2 106 456 109 489 0 h1c1b
+rlabel metal2 115 552 118 569 0 h1G10b
+rlabel metal2 154 502 157 561 0 h1c2
+rlabel metal2 146 459 149 529 0 h1c2b
+rlabel metal2 171 518 174 548 0 h1G10
+rlabel metal2 365 502 368 539 0 h1G20b
+rlabel metal2 384 510 387 545 0 h1T20b
+rlabel metal2 344 518 347 545 0 h1T30b
+rlabel metal2 323 551 326 569 0 h1G30b
+rlabel metal2 594 467 597 479 0 c4h
+rlabel metal2 402 545 405 561 0 h1c3
+rlabel metal2 450 476 453 497 0 h1c3b
+rlabel metal2 474 551 477 569 0 h1T32
+rlabel metal2 419 510 422 536 0 h1G32
+rlabel metal2 3 459 6 475 0 qs5
+rlabel metal1 10 462 14 466 0 ql5
+rlabel metal2 98 467 101 479 0 s5
+rlabel metal2 187 467 190 479 0 s6
+rlabel metal2 267 438 270 466 0 qs6
+rlabel metal1 274 462 278 466 0 ql6
+rlabel metal2 291 463 294 489 0 qs4
+rlabel metal1 298 462 302 466 0 ql4
+rlabel metal2 386 476 389 489 0 s4
+rlabel metal2 421 438 424 451 0 h1c0
+rlabel metal2 491 476 494 497 0 s7
+rlabel metal2 571 463 574 489 0 qs7
+rlabel metal1 578 462 582 466 0 ql7
+rlabel metal1 666 464 670 468 0 qch
+<< end >>
